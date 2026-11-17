@@ -3,6 +3,7 @@ data/
 build/
 review/inputs/
 review/work/
+docs/Data_Dictionary.pdf
 *.xlsx
 *.xls
 *.parquet

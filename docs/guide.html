@@ -1,0 +1,961 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Seats to Stays Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: a departures-board guide. Sticky contents column on the left, one reading column on the right,
+   dark "apron" bands for the chain, yellow sign tags that name each tab. Colour means direction only. */
+:root {
+  --bg: #E9EDEF; --paper: #F8FAFB; --rail: #DEE4E7; --rule: #C7D0D5; --rule-soft: #D6DDE1;
+  --ink: #15222A; --ink-2: #33444E; --muted: #4F5E67;
+  --apron: #1F2B33; --apron-2: #2A3842; --apron-ink: #EEF3F5; --apron-muted: #A9B8C0; --apron-rule: #3A4A55;
+  --gain: #0B7FA0; --loss: #C4471F; --gain-d: #3AA0C4; --loss-d: #E0683F;
+  --sign: #F4C430; --sign-ink: #2B2200; --seat: #A7B3BA;
+  --code-bg: #E1E7EA;
+  --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fig: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181D; --paper: #19232A; --rail: #1F2B33; --rule: #34444E; --rule-soft: #2A3842;
+    --ink: #E8EEF1; --ink-2: #C2CED5; --muted: #9DAEB8;
+    --apron: #0B1115; --apron-2: #16222A; --apron-rule: #2E3E48;
+    --gain: #4DB6D8; --loss: #F07A55; --code-bg: #243139; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181D; --paper: #19232A; --rail: #1F2B33; --rule: #34444E; --rule-soft: #2A3842;
+  --ink: #E8EEF1; --ink-2: #C2CED5; --muted: #9DAEB8;
+  --apron: #0B1115; --apron-2: #16222A; --apron-rule: #2E3E48;
+  --gain: #4DB6D8; --loss: #F07A55; --code-bg: #243139; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+b, strong { font-weight: 600; }
+a { color: var(--gain); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--gain); outline-offset: 2px; }
+code, .k { font: 500 0.88em/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--code-bg); padding: 0.14em 0.4em; border-radius: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------------- frame */
+.hero { background: var(--apron); color: var(--apron-ink); padding: 44px 20px 40px; }
+.hero-in { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+.kicker { display: inline-block; font: 600 13px/1 var(--fig); letter-spacing: 0.14em; text-transform: uppercase; background: var(--sign); color: var(--sign-ink); padding: 6px 10px 5px; border-radius: 2px; width: fit-content; }
+.hero h1 { margin: 0; font: 600 clamp(46px, 8vw, 84px)/0.95 var(--fig); letter-spacing: 0.005em; text-transform: uppercase; text-wrap: balance; }
+.hero h1 i { font-style: normal; color: var(--sign); }
+.hero p.sub { margin: 0; max-width: 62ch; font-size: 19px; line-height: 1.5; color: var(--apron-ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font: 500 15px/1 var(--fig); letter-spacing: 0.1em; text-transform: uppercase; color: var(--apron-muted); }
+.facts b { color: var(--apron-ink); font-weight: 600; }
+.chain-fig { background: var(--apron-2); border: 1px solid var(--apron-rule); border-radius: 4px; padding: 16px 12px 10px; overflow-x: auto; }
+.chain-fig svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.chain-fig figcaption { font-size: 14px; color: var(--apron-muted); padding: 8px 6px 2px; max-width: 80ch; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 44px; align-items: start; }
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); max-height: 100vh; overflow-y: auto; padding: 20px 0 24px; font-size: 15px; }
+.toc h2 { font: 600 13px/1 var(--fig); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.toc a { display: block; padding: 6px 10px; color: var(--ink-2); text-decoration: none; border-left: 3px solid transparent; line-height: 1.3; }
+.toc a:hover { background: var(--rail); }
+.toc a[aria-current="true"] { border-left-color: var(--sign); background: var(--rail); color: var(--ink); font-weight: 600; }
+.toc .sub a { padding-left: 24px; font-size: 14px; color: var(--muted); }
+.toc .sub a[aria-current="true"] { color: var(--ink); }
+
+main { min-width: 0; display: grid; gap: 64px; }
+section { scroll-margin-top: 20px; min-width: 0; }
+h2.sec { margin: 0 0 6px; font: 600 clamp(30px, 4.4vw, 44px)/1.02 var(--fig); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.tag { font: 600 13px/1 var(--fig); letter-spacing: 0.14em; background: var(--sign); color: var(--sign-ink); padding: 6px 9px 5px; border-radius: 2px; }
+.lede { margin: 8px 0 22px; font-size: 18px; max-width: 66ch; color: var(--ink-2); }
+h3 { margin: 34px 0 6px; font: 600 24px/1.1 var(--fig); letter-spacing: 0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; text-wrap: balance; }
+h3 .n { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--apron); color: var(--apron-ink); font: 600 14px/1 var(--fig); letter-spacing: 0; }
+h4 { margin: 20px 0 4px; font: 600 15px/1.2 var(--text); letter-spacing: 0.01em; color: var(--ink); }
+p { margin: 0 0 12px; max-width: 72ch; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; max-width: 74ch; }
+li { margin-bottom: 5px; }
+li::marker { color: var(--muted); }
+.hint { color: var(--muted); font-size: 15px; }
+
+/* ---------------- parts */
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 18px 20px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.grid2 > * { min-width: 0; }
+.callout { border-left: 4px solid var(--sign); background: var(--paper); padding: 12px 16px; margin: 14px 0; max-width: 76ch; border-radius: 0 4px 4px 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout b.t { font: 600 13px/1 var(--fig); letter-spacing: 0.14em; text-transform: uppercase; display: block; margin-bottom: 6px; color: var(--ink-2); }
+.callout.warn { border-left-color: var(--loss); }
+.use { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 18px 8px; margin: 12px 0 16px; max-width: 78ch; }
+.use > b { font: 600 13px/1 var(--fig); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gain); display: block; margin-bottom: 8px; }
+.use ol, .use ul { margin-bottom: 8px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule-soft); }
+thead th { font: 600 13px/1.1 var(--fig); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: var(--rail); border-bottom: 1px solid var(--rule); white-space: nowrap; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tbody th { font-weight: 600; min-width: 9ch; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gain { color: var(--gain); font-weight: 600; } .loss { color: var(--loss); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.chips li { margin: 0; padding: 5px 11px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; font-size: 14px; }
+.seg-demo { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.seg-demo span { padding: 3px 11px; font-size: 14px; background: var(--paper); border-right: 1px solid var(--rule); }
+.seg-demo span:last-child { border-right: 0; }
+.seg-demo span.on { background: var(--apron); color: var(--apron-ink); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+.sw.g { background: var(--gain); } .sw.l { background: var(--loss); }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 14px 0; }
+.stat { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; }
+.stat small { display: block; font: 600 12px/1.2 var(--fig); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.stat .v { display: block; font: 600 38px/1.05 var(--fig); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.stat span.d { font-size: 14px; color: var(--ink-2); display: block; }
+
+/* screen map */
+.screen-wrap { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 10px; overflow-x: auto; }
+.screen-wrap svg { display: block; min-width: 720px; width: 100%; height: auto; }
+.sm-box { fill: var(--paper); stroke: var(--rule); } .sm-rail { fill: var(--rail); stroke: var(--rule); }
+.sm-dark { fill: var(--apron); } .sm-line { stroke: var(--rule); fill: none; } .sm-soft { fill: var(--rule-soft); }
+.sm-t { fill: var(--ink-2); font: 500 11px var(--text); } .sm-tb { fill: var(--ink); font: 600 12px var(--text); }
+.sm-w { fill: var(--apron-ink); font: 500 11px var(--text); } .sm-fig { fill: var(--apron-ink); font: 600 30px var(--fig); }
+.sm-g { fill: var(--gain); } .sm-l { fill: var(--loss); } .sm-dash { stroke-dasharray: 4 3; }
+.sm-hdr { fill: var(--apron); } .sm-hdrt { fill: var(--apron-ink); font: 600 14px var(--fig); letter-spacing: 0.08em; }
+.pin circle { fill: var(--sign); stroke: var(--sign-ink); stroke-width: 1; } .pin text { fill: var(--sign-ink); font: 700 12px var(--fig); text-anchor: middle; }
+.keylist { columns: 2 280px; column-gap: 28px; margin: 14px 0 0; padding: 0; list-style: none; }
+.keylist li { break-inside: avoid; margin-bottom: 7px; display: flex; gap: 10px; align-items: baseline; }
+.keylist .n { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; background: var(--sign); color: var(--sign-ink); font: 700 13px/1 var(--fig); }
+
+/* stage chain table */
+.stages { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--paper); }
+.stg { display: grid; grid-template-columns: 56px minmax(0, 1fr); border-bottom: 1px solid var(--rule-soft); }
+.stg:last-child { border-bottom: 0; }
+.stg .i { background: var(--apron); color: var(--apron-ink); display: grid; place-items: center; font: 600 26px/1 var(--fig); }
+.stg .b { padding: 14px 16px; display: grid; gap: 4px; }
+.stg .b h4 { margin: 0; font: 600 20px/1.1 var(--fig); letter-spacing: 0.03em; text-transform: uppercase; }
+.stg .b p { margin: 0; font-size: 15.5px; }
+.stg .b .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+.stg .b .meta b { color: var(--ink-2); }
+
+.ranks { display: grid; gap: 8px; margin: 12px 0 18px; max-width: 78ch; }
+.rk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 16px; align-items: center; }
+.rk .nm { font-size: 14.5px; line-height: 1.3; }
+.rk .bars { display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: 22px; background: linear-gradient(var(--rule), var(--rule)) center/1px 100% no-repeat; }
+.rk .bars i { display: block; height: 18px; }
+.rk .bars .dn { justify-self: end; background: var(--loss); } .rk .bars .up { justify-self: start; background: var(--gain); }
+.rk .vals { grid-column: 2; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.heatdemo { display: flex; flex-wrap: wrap; gap: 0; margin: 8px 0 14px; max-width: 560px; }
+.heatdemo span { flex: 1 1 70px; padding: 8px 4px; text-align: center; font: 600 14px/1 var(--fig); font-variant-numeric: tabular-nums; }
+
+footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; color: var(--muted); font-size: 14px; }
+footer p { max-width: 90ch; }
+
+@media (max-width: 960px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+  .toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; max-height: none; overflow: visible; padding: 0; margin: 0 -20px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .toc h2 { display: none; }
+  .toc ol { display: flex; gap: 0; overflow-x: auto; padding: 0 12px; scrollbar-width: none; }
+  .toc li { flex: none; margin: 0; }
+  .toc a { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; padding: 12px 10px 9px; }
+  .toc a[aria-current="true"] { border-bottom-color: var(--sign); }
+  .toc .sub { display: none; }
+  main { padding-top: 28px; gap: 52px; }
+}
+@media (max-width: 520px) {
+  .stg { grid-template-columns: 40px minmax(0, 1fr); }
+  .rk { grid-template-columns: minmax(0, 1fr); } .rk .vals { grid-column: 1; }
+  .hero { padding-top: 32px; }
+}
+@media print { .toc { display: none; } }
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="kicker">Simulator guide</span>
+    <h1>Seats <i>to</i> Stays</h1>
+    <p class="sub">A scenario simulator that turns changes in flights to Abu Dhabi into hotel guest nights in the city. This guide walks through everything on screen: the three tabs, every control and number, and how to use each one.</p>
+    <ul class="facts">
+      <li><b>3</b> tabs</li><li><b>4</b> ready-made scenarios</li><li><b>6</b> kinds of change</li><li><b>3</b> check-in responses</li><li><b>46</b> guest nationality groups</li>
+    </ul>
+    <figure class="chain-fig" style="margin:0">
+      <svg viewBox="0 0 800 330" role="img" aria-label="The Etihad 2026 launches scenario drawn to scale: 196,746 extra seats, 172,114 arriving passengers, 40,376 inbound passengers, 13,000 hotel check-ins, 37,100 guest nights.">
+        <defs>
+          <linearGradient id="fadeg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A9B8C0" stop-opacity=".38"/><stop offset="1" stop-color="#A9B8C0" stop-opacity=".04"/></linearGradient>
+        </defs>
+        <!-- exits: empty seats, connecting passengers, no hotel stay -->
+        <path d="M50,177.5 H100 C146,177.5 146,190 146,215 V262 H134 V215 C134,200 134,190 100,190 H50 Z" fill="url(#fadeg)"/>
+        <path d="M230,110.5 H300 C353.5,110.5 353.5,130 353.5,160 V262 H286.5 V200 C286.5,185 286.5,177.5 260,177.5 H230 Z" fill="url(#fadeg)"/>
+        <path d="M410,96.6 H480 C507,96.6 507,110 507,130 V262 H493 V130 C493,115 493,110.5 460,110.5 H410 Z" fill="url(#fadeg)"/>
+        <!-- the band: 100 → 87.5 → 20.5 → 6.6 (to scale), then widening into guest nights (18.9) -->
+        <path d="M50,90 H770 V108.9 C700,108.9 660,96.6 590,96.6 H410 V110.5 H230 V177.5 H50 V190 Z" fill="#3AA0C4" fill-opacity=".32"/>
+        <path d="M590,90 H770 V108.9 C700,108.9 660,96.6 590,96.6 Z" fill="#3AA0C4" fill-opacity=".5"/>
+        <g stroke="#EEF3F5" stroke-opacity=".55" stroke-width="1.5">
+          <line x1="50" x2="50" y1="78" y2="202"/><line x1="230" x2="230" y1="78" y2="202"/><line x1="410" x2="410" y1="78" y2="202"/><line x1="590" x2="590" y1="78" y2="202"/>
+        </g>
+        <g font-family="Barlow, system-ui, sans-serif" fill="#A9B8C0" font-size="12" font-weight="600" letter-spacing="1.4">
+          <text x="50" y="18">SEATS</text><text x="230" y="18">ARRIVING PASSENGERS</text><text x="410" y="18">INBOUND PASSENGERS</text><text x="590" y="18">HOTEL CHECK-INS</text>
+        </g>
+        <g font-family="Barlow Condensed, Barlow, sans-serif" fill="#EEF3F5" font-weight="600" font-size="28">
+          <text x="50" y="50">+196,746</text><text x="230" y="50">+172,114</text><text x="410" y="50">+40,376</text><text x="590" y="50">+13,000</text>
+        </g>
+        <g font-family="Barlow, system-ui, sans-serif" fill="#A9B8C0" font-size="12.5">
+          <text x="50" y="68">extra seats</text><text x="230" y="68">87% of seats filled</text><text x="410" y="68">23% end their trip here</text><text x="590" y="68">0.32 per inbound passenger</text>
+        </g>
+        <g font-family="Barlow, system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4" fill="#F4C430" text-anchor="end"><text x="770" y="170">GUEST NIGHTS</text></g>
+        <g font-family="Barlow Condensed, Barlow, sans-serif" font-weight="600" font-size="38" fill="#F4C430" text-anchor="end"><text x="770" y="208">+37,100</text></g>
+        <g font-family="Barlow, system-ui, sans-serif" font-size="12.5" fill="#A9B8C0" text-anchor="end"><text x="770" y="228">2.85 nights per check-in</text></g>
+        <g font-family="Barlow Condensed, Barlow, sans-serif" fill="#EEF3F5" font-weight="600" font-size="24">
+          <text x="84" y="286">13%</text><text x="270" y="286">77%</text><text x="470" y="286">68%</text>
+        </g>
+        <g font-family="Barlow, system-ui, sans-serif" fill="#A9B8C0" font-size="12.5">
+          <text x="84" y="303">of seats fly empty</text>
+          <text x="270" y="303">of passengers</text><text x="270" y="319">connect onwards</text>
+          <text x="470" y="303">of inbound passengers add</text><text x="470" y="319">no hotel stay</text>
+        </g>
+      </svg>
+      <figcaption>The seat stream for the "Etihad's 2026 launches" scenario, drawn to scale. Each gate narrows the flow: empty seats, connecting passengers and travellers who do not stay in a hotel drop out, then each remaining check-in widens into the nights it stays.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="page">
+<nav class="toc" aria-label="Guide contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start">Start in a minute</a></li>
+    <li><a href="#idea">The idea behind it</a></li>
+    <li><a href="#screen">Map of the screen</a></li>
+    <li><a href="#tab1">Tab 1 · Simulator</a>
+      <ol class="sub">
+        <li><a href="#t1-head">Header and trust badge</a></li>
+        <li><a href="#t1-presets">Start from a preset</a></li>
+        <li><a href="#t1-changes">Changes and the total</a></li>
+        <li><a href="#t1-add">Add a change</a></li>
+        <li><a href="#t1-resp">Check-in response</a></li>
+        <li><a href="#t1-lever">The seats lever</a></li>
+        <li><a href="#t1-result">The result</a></li>
+        <li><a href="#t1-compare">Compare with A</a></li>
+        <li><a href="#t1-where">Where guests come from</a></li>
+        <li><a href="#t1-when">When they stay</a></li>
+        <li><a href="#t1-notes">Warnings and notes</a></li>
+        <li><a href="#t1-down">Downloads</a></li>
+      </ol></li>
+    <li><a href="#presets">The four scenarios</a></li>
+    <li><a href="#tab2">Tab 2 · What moves guests</a></li>
+    <li><a href="#tab3">Tab 3 · How we know</a></li>
+    <li><a href="#recipes">Worked examples</a></li>
+    <li><a href="#limits">Limits to keep in mind</a></li>
+    <li><a href="#run">Running it</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================================================ START -->
+<section id="start">
+  <h2 class="sec">Start in a minute</h2>
+  <p class="lede">The simulator opens already showing a real result, so you can poke at it straight away. Everything is a change from a "normal year" (March 2026 to February 2027 on last year's flight schedules).</p>
+  <div class="use"><b>Six things to try, in order</b>
+    <ol>
+      <li><strong>Read the big number.</strong> On opening you see "Etihad's 2026 launches": about <span class="num"><strong>+37,100</strong></span> extra guest nights, with an 80% range of +21,800 to +54,700.</li>
+      <li><strong>Drag the slider</strong> at the top ("flights from United Kingdom in Winter"). The seat stream, the number, the map and the month bars all move while you drag.</li>
+      <li><strong>Click a country</strong> on the map or in the list. If it has flights, the slider points at it. If it has none, a new-route form opens.</li>
+      <li><strong>Press "Add a change"</strong> in the left panel to cancel a route, resize planes, open a new route, or assume a demand shock.</li>
+      <li><strong>Press "Pin as A to compare"</strong> beside the result, change something, and a comparison table appears below.</li>
+      <li><strong>Switch the check-in response</strong> to Low or High to see how much the answer depends on the one estimated step in the chain.</li>
+    </ol>
+  </div>
+  <p>The other two tabs answer different questions. <a href="#tab2">What moves guests</a> ranks the levers and shows where a seat is worth most. <a href="#tab3">How we know</a> shows the back-test, so you can judge how far to trust the numbers.</p>
+</section>
+
+<!-- ============================================================ IDEA -->
+<section id="idea">
+  <h2 class="sec">The idea behind it</h2>
+  <p class="lede">Flights and hotel guests are linked, but not one for one. Many passengers connect onwards, live in the UAE, or stay with family. The simulator walks a change in seats through five steps and shows what drops out at each one.</p>
+  <div class="stages" role="list">
+    <div class="stg" role="listitem"><div class="i">1</div><div class="b"><h4>Seats</h4>
+      <p>Scheduled seats on flights into Abu Dhabi. Each route keeps last year's schedule for the same calendar month, unless the data show it has ended or is new. You change seats by adding or cancelling flights, or by resizing planes.</p>
+      <div class="meta"><span><b>Leaves here:</b> nothing yet</span><span><b>Source:</b> flight schedules at Abu Dhabi airport</span></div></div></div>
+    <div class="stg" role="listitem"><div class="i">2</div><div class="b"><h4>Arriving passengers</h4>
+      <p>Seats multiplied by how full the planes are. Planes are about 87% full on average. A route can never carry more passengers than it has seats.</p>
+      <div class="meta"><span><b>Leaves here:</b> empty seats</span><span><b>Source:</b> passenger counts by route</span></div></div></div>
+    <div class="stg" role="listitem"><div class="i">3</div><div class="b"><h4>Inbound passengers</h4>
+      <p>The passengers who end their trip in Abu Dhabi. About 52% of passengers connect onwards on average (transfer and transit), and they never reach a hotel. For Etihad, with its hub, the share is much higher; for most other airlines almost everyone ends their trip here.</p>
+      <div class="meta"><span><b>Leaves here:</b> connecting passengers</span><span><b>Source:</b> passenger counts by route</span></div></div></div>
+    <div class="stg" role="listitem"><div class="i">4</div><div class="b"><h4>Hotel check-ins</h4>
+      <p>This is the one estimated step. It is a measured response, not a head count: when a country's inbound passengers rise 10%, its hotel check-ins rise about 3.0% (80% range +1.9% to +4.1%). It already counts other passports on board, residents, family visits, and nationals who arrive by another route, so no one is subtracted twice.</p>
+      <div class="meta"><span><b>Leaves here:</b> travellers who do not stay in a hotel</span><span><b>Source:</b> estimated across 33 countries on monthly changes</span></div></div></div>
+    <div class="stg" role="listitem"><div class="i">5</div><div class="b"><h4>Guest nights</h4>
+      <p>Check-ins multiplied by the nights each stay lasts. Each nationality has its own stay by season. The result is then also shown as occupancy points, using the hotel statistics' room count.</p>
+      <div class="meta"><span><b>Source:</b> hotel history, 2022 to February 2026</span><span><b>Adjust:</b> "Demand and stays" form</span></div></div></div>
+  </div>
+
+  <h3>Three ideas that run through every screen</h3>
+  <div class="grid2">
+    <div class="card"><h4 style="margin-top:0">The normal year is the baseline</h4>
+      <p>Every number is a change against March 2026 to February 2027 on last year's schedules, without the 2026 war. "+37,100" means 37,100 more guest nights than the normal year, not a total.</p></div>
+    <div class="card"><h4 style="margin-top:0">Guests count by passport</h4>
+      <p>Flights know which country a plane left from. Hotels know the guest's passport. The two differ, so the simulator joins them by country name and learns the link as a market response across 33 countries. Tab 3 shows why this matters.</p></div>
+    <div class="card"><h4 style="margin-top:0">Every result has a range</h4>
+      <p>The 80% range combines the uncertainty of the check-in response with the error in the normal-year level, added in quadrature. About four times in five the true change should fall inside it. Country figures carry wider ranges than totals.</p></div>
+    <div class="card"><h4 style="margin-top:0">Dragging never guesses</h4>
+      <p>While you drag, the page reads a pre-computed curve whose every position equals a full engine run (this is tested). When you let go, a full run confirms the number.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ SCREEN MAP -->
+<section id="screen">
+  <h2 class="sec">Map of the screen</h2>
+  <p class="lede">Tab 1 is where you work. The numbered markers match the sections below. The dashed box only appears once you pin a scenario.</p>
+  <div class="screen-wrap">
+  <svg viewBox="0 0 960 590" role="img" aria-label="Layout of the Simulator tab: header with tabs and trust badge, a left panel with presets, changes, check-in response and downloads, and a main area with the seats lever, the result, the seat stream, the comparison, the map and the month chart.">
+    <rect x="0" y="0" width="960" height="46" class="sm-hdr"/>
+    <text x="16" y="29" class="sm-hdrt">SEATS TO STAYS</text>
+    <g class="sm-w"><text x="200" y="28">Simulator</text><text x="278" y="28" opacity=".7">What moves guests</text><text x="398" y="28" opacity=".7">How we know</text></g>
+    <rect x="198" y="40" width="58" height="3" fill="#F4C430"/>
+    <text x="944" y="28" text-anchor="end" class="sm-w">Back-tested: monthly international guest nights within 3.4–6.7%</text>
+    <!-- rail -->
+    <rect x="0" y="46" width="224" height="544" class="sm-rail"/>
+    <text x="14" y="70" class="sm-tb">Your scenario</text>
+    <text x="14" y="86" class="sm-t">Compared with the normal year</text>
+    <text x="14" y="108" class="sm-tb">Start from</text>
+    <g><rect x="14" y="114" width="196" height="26" rx="3" class="sm-box"/><rect x="14" y="144" width="196" height="26" rx="3" class="sm-box"/><rect x="14" y="174" width="196" height="26" rx="3" class="sm-box"/><rect x="14" y="204" width="196" height="26" rx="3" class="sm-box"/></g>
+    <text x="22" y="131" class="sm-t">Etihad's 2026 launches</text><text x="22" y="161" class="sm-t">European carriers stay away</text><text x="22" y="191" class="sm-t">March 2026, replayed</text><text x="22" y="221" class="sm-t">A new twice-weekly route</text>
+    <text x="14" y="252" class="sm-tb">Changes</text>
+    <g><rect x="14" y="258" width="196" height="30" rx="3" class="sm-box"/><rect x="14" y="258" width="4" height="30" class="sm-g"/><rect x="14" y="292" width="196" height="30" rx="3" class="sm-box"/><rect x="14" y="292" width="4" height="30" class="sm-l"/><rect x="14" y="326" width="196" height="26" rx="3" class="sm-dark"/></g>
+    <text x="26" y="277" class="sm-t">UK flights, winter</text><text x="26" y="311" class="sm-t">Demand −10%: Europe</text><text x="26" y="343" class="sm-w">Scenario total</text>
+    <rect x="14" y="358" width="196" height="24" rx="3" class="sm-box sm-dash"/><text x="112" y="374" text-anchor="middle" class="sm-t">Add a change</text>
+    <text x="14" y="404" class="sm-tb">Check-in response</text>
+    <g><rect x="14" y="410" width="64" height="24" class="sm-box"/><rect x="78" y="410" width="64" height="24" class="sm-dark"/><rect x="142" y="410" width="68" height="24" class="sm-box"/></g>
+    <text x="46" y="426" text-anchor="middle" class="sm-t">Low</text><text x="110" y="426" text-anchor="middle" class="sm-w">Central</text><text x="176" y="426" text-anchor="middle" class="sm-t">High</text>
+    <rect x="14" y="480" width="196" height="38" rx="3" class="sm-box"/><text x="22" y="496" class="sm-tb">A  Pinned scenario</text><text x="22" y="510" class="sm-t">+37,100 guest nights</text>
+    <text x="14" y="544" class="sm-t" style="text-decoration:underline">Download results (CSV)</text><text x="14" y="562" class="sm-t" style="text-decoration:underline">Download scenario (JSON)</text>
+    <!-- main -->
+    <rect x="240" y="58" width="708" height="56" rx="3" class="sm-box"/>
+    <text x="268" y="76" class="sm-t">Add a change: flights from  [ United Kingdom ▾ ]  in  [Winter] [Summer] [Whole year]</text>
+    <rect x="252" y="90" width="520" height="6" rx="3" class="sm-soft"/><rect x="380" y="90" width="260" height="6" rx="3" class="sm-g" opacity=".5"/><circle cx="470" cy="93" r="8" fill="#F8FAFB" class="sm-line" stroke-width="2" stroke="#1F2B33"/>
+    <text x="788" y="96" class="sm-tb">56 flights a week</text>
+    <text x="240" y="134" class="sm-tb" letter-spacing="1">ETIHAD'S 2026 LAUNCHES</text>
+    <rect x="816" y="122" width="132" height="18" rx="3" class="sm-box"/><text x="882" y="135" text-anchor="middle" class="sm-t">Pin as A to compare</text>
+    <text x="240" y="156" class="sm-t">196,746 extra seats bring about 13,000 more hotel check-ins: +37,100 guest nights (80% range +21,800 to +54,700).</text>
+    <rect x="240" y="166" width="708" height="152" rx="4" class="sm-dark"/>
+    <g stroke="#EEF3F5" stroke-opacity=".4"><line x1="262" x2="262" y1="176" y2="258"/><line x1="360" x2="360" y1="176" y2="258"/><line x1="458" x2="458" y1="176" y2="258"/><line x1="556" x2="556" y1="176" y2="258"/></g>
+    <path d="M262,196 H646 V222 C600 222 600 214 556 214 H458 V226 H360 V240 H262 Z" fill="#3AA0C4" fill-opacity=".38"/>
+    <g class="sm-w"><text x="262" y="182">SEATS</text><text x="360" y="182">PASSENGERS</text><text x="458" y="182">INBOUND</text><text x="556" y="182">CHECK-INS</text></g>
+    <text x="262" y="280" class="sm-w" opacity=".8">exits: empty seats · connecting · no hotel stay</text>
+    <text x="930" y="212" text-anchor="end" class="sm-fig">+37,100</text>
+    <text x="930" y="230" text-anchor="end" class="sm-w">guest nights</text>
+    <rect x="800" y="242" width="130" height="5" rx="2.5" fill="#3A4A55"/><rect x="824" y="241" width="78" height="7" rx="3.5" class="sm-g"/><circle cx="862" cy="244.5" r="6" fill="#EEF3F5"/>
+    <text x="930" y="266" text-anchor="end" class="sm-w">80% range +21,800 to +54,700</text>
+    <text x="930" y="284" text-anchor="end" class="sm-w">About +0.4 occupancy points in Jan 2027</text>
+    <text x="252" y="308" class="sm-w" opacity=".85">For every 100 extra seats: 87 passengers, 21 end their trip in Abu Dhabi, 6.61 check in, 18.9 guest nights.</text>
+    <rect x="240" y="328" width="708" height="52" rx="3" class="sm-box sm-dash"/>
+    <text x="252" y="346" class="sm-tb">Compared with A</text><text x="252" y="364" class="sm-t">Guest nights · Hotel check-ins · Inbound passengers · Seats  (A, Now, Now − A)</text>
+    <rect x="240" y="392" width="346" height="188" rx="3" class="sm-box"/>
+    <text x="268" y="410" class="sm-tb">Where the guests come from</text>
+    <circle cx="340" cy="498" r="72" fill="#E1E7EA" class="sm-line"/><circle cx="340" cy="498" r="46" class="sm-line sm-dash"/><circle cx="340" cy="498" r="5" fill="#1F2B33"/>
+    <circle cx="384" cy="452" r="9" class="sm-g" opacity=".85"/><circle cx="296" cy="468" r="6" class="sm-g" opacity=".85"/><circle cx="388" cy="518" r="7" class="sm-g" opacity=".85"/><circle cx="302" cy="534" r="4" class="sm-g" opacity=".85"/>
+    <g class="sm-t"><text x="456" y="440">United States   +13,700</text><text x="456" y="460">Uzbekistan   +6,700</text><text x="456" y="480">Oman   +6,100</text><text x="456" y="500">…and N more markets</text></g>
+    <rect x="602" y="392" width="346" height="188" rx="3" class="sm-box"/>
+    <text x="630" y="410" class="sm-tb">When they stay</text><g><rect x="800" y="396" width="64" height="18" class="sm-dark"/><rect x="864" y="396" width="72" height="18" class="sm-box"/></g>
+    <text x="832" y="409" text-anchor="middle" class="sm-w">By month</text><text x="900" y="409" text-anchor="middle" class="sm-t">By day</text>
+    <line x1="620" x2="936" y1="512" y2="512" class="sm-line"/>
+    <g class="sm-g"><rect x="630" y="470" width="14" height="42"/><rect x="654" y="462" width="14" height="50"/><rect x="678" y="476" width="14" height="36"/><rect x="702" y="480" width="14" height="32"/><rect x="726" y="470" width="14" height="42"/><rect x="750" y="456" width="14" height="56"/><rect x="774" y="450" width="14" height="62"/><rect x="798" y="446" width="14" height="66"/><rect x="822" y="450" width="14" height="62"/><rect x="846" y="458" width="14" height="54"/><rect x="870" y="462" width="14" height="50"/><rect x="894" y="466" width="14" height="46"/></g>
+    <text x="620" y="530" class="sm-t">Mar    Apr    May    Jun    Jul    Aug    Sep    Oct    Nov    Dec    Jan    Feb</text>
+    <!-- pins -->
+    <g class="pin">
+      <circle cx="180" cy="12" r="10"/><text x="180" y="16.5">1</text>
+      <circle cx="640" cy="12" r="10"/><text x="640" y="16.5">2</text>
+      <circle cx="214" cy="118" r="10"/><text x="214" y="122.5">3</text>
+      <circle cx="214" cy="266" r="10"/><text x="214" y="270.5">4</text>
+      <circle cx="214" cy="412" r="10"/><text x="214" y="416.5">5</text>
+      <circle cx="214" cy="558" r="10"/><text x="214" y="562.5">6</text>
+      <circle cx="248" cy="64" r="10"/><text x="248" y="68.5">7</text>
+      <circle cx="800" cy="128" r="10"/><text x="800" y="132.5">8</text>
+      <circle cx="236" cy="178" r="10"/><text x="236" y="182.5">9</text>
+      <circle cx="790" cy="214" r="10"/><text x="790" y="218.5">10</text>
+      <circle cx="932" cy="338" r="10"/><text x="932" y="342.5">11</text>
+      <circle cx="248" cy="400" r="10"/><text x="248" y="404.5">12</text>
+      <circle cx="610" cy="400" r="10"/><text x="610" y="404.5">13</text>
+    </g>
+  </svg>
+  </div>
+  <ul class="keylist">
+    <li><span class="n">1</span><span><a href="#t1-head">The three tabs</a></span></li>
+    <li><span class="n">2</span><span><a href="#t1-head">The back-test badge</a></span></li>
+    <li><span class="n">3</span><span><a href="#t1-presets">Four ready-made scenarios</a></span></li>
+    <li><span class="n">4</span><span><a href="#t1-changes">Changes, the total, "Add a change"</a> and <a href="#t1-add">its four forms</a></span></li>
+    <li><span class="n">5</span><span><a href="#t1-resp">Check-in response: Low, Central, High</a></span></li>
+    <li><span class="n">6</span><span><a href="#t1-compare">Pinned scenario A</a> and <a href="#t1-down">downloads</a></span></li>
+    <li><span class="n">7</span><span><a href="#t1-lever">The seats lever (slider)</a></span></li>
+    <li><span class="n">8</span><span><a href="#t1-result">What the result is for, and the pin button</a></span></li>
+    <li><span class="n">9</span><span><a href="#t1-result">The seat stream</a></span></li>
+    <li><span class="n">10</span><span><a href="#t1-result">The big number and its range</a></span></li>
+    <li><span class="n">11</span><span><a href="#t1-compare">Comparison with A</a></span></li>
+    <li><span class="n">12</span><span><a href="#t1-where">Map and list of nationalities</a></span></li>
+    <li><span class="n">13</span><span><a href="#t1-when">By month and by day</a></span></li>
+  </ul>
+</section>
+
+<!-- ============================================================ TAB 1 -->
+<section id="tab1">
+  <h2 class="sec"><span class="tag">TAB 1</span> Simulator</h2>
+  <p class="lede">Change flights or market assumptions and see hotel guest nights update, by country of origin and by time of year.</p>
+
+  <h3 id="t1-head"><span class="n">1–2</span> Header and trust badge</h3>
+  <p>The top bar carries the name, a one-line tagline ("How flight changes become hotel nights in Abu Dhabi"), the three tabs, and a badge on the right.</p>
+  <ul>
+    <li><strong>Tabs.</strong> Simulator, What moves guests, How we know. Your scenario stays in place when you switch tabs. A new tab opens at its top; clicking within a tab never scrolls the page. The address bar changes to <span class="k">#simulator</span>, <span class="k">#moves</span> or <span class="k">#know</span>, so a link opens the right tab.</li>
+    <li><strong>The badge</strong> reads "Back-tested: monthly international guest nights within 3.4–6.7%". These are the errors (WMAPE) on two separate seven-month periods the model never saw. Hover over it for the detail: one nationality at a time is about 18% off, which is why each country's figure carries a wider range. Clicking it opens Tab 3.</li>
+  </ul>
+
+  <h3 id="t1-presets"><span class="n">3</span> Start from a preset</h3>
+  <p>The left panel is headed "Your scenario" and says the comparison basis: <em>Compared with the normal year, March 2026 to February 2027</em>. Under "Start from" are four buttons. Each loads a sourced scenario and replaces whatever changes you had. The button of the active preset is highlighted while it is the only change in the list. The <a href="#presets">four scenarios</a> are described below.</p>
+
+  <h3 id="t1-changes"><span class="n">4</span> Changes and the scenario total</h3>
+  <p>A scenario is a list of changes. Each change gets its own strip in the left panel, and you can look at any of them alone or all together.</p>
+  <h4>Anatomy of a strip</h4>
+  <ul>
+    <li><strong>Name</strong> (e.g. "United Kingdom flights, winter"). Click it to see just that change on the right. It also moves the slider to that country and season when the change is about one country with flights.</li>
+    <li><strong>Detail line</strong> under the name: what changed and when, e.g. "+5 a week (+9.9% of seats), Nov 2026 to Feb 2027", or "was 3 a week, Dec 2026 to Feb 2027".</li>
+    <li><strong>Value</strong> on the right: the guest-night change for that change alone. It shows "…" while it is being calculated.</li>
+    <li><strong>Colour edge.</strong> Blue means more guest nights, orange means fewer. Strips for demand and stay-length assumptions are styled differently, because they are assumptions you set, not effects estimated from flight data.</li>
+    <li><strong>Edit</strong> appears on strips made with a form (and on single new-route presets). It reopens the form with your values; saving replaces that change.</li>
+    <li><strong>×</strong> removes the change. If you were viewing it, the first remaining change is shown instead.</li>
+  </ul>
+  <h4>The other buttons</h4>
+  <ul>
+    <li><strong>Scenario total</strong> appears once there are two or more changes. Click it to run every change together. It shows "Calculate" until it has been run, and it resets whenever the list changes. Changes are combined by the engine, not added up by hand, so overlapping changes are handled consistently.</li>
+    <li><strong>Clear all</strong> (top right of the Changes block) removes every change and returns you to the normal year. When nothing is changed, the strip area says "No changes yet. Pick a preset, drag the flights above, or add a change."</li>
+    <li><strong>Add a change</strong> opens the dialog described next.</li>
+  </ul>
+  <div class="callout"><b class="t">Good to know</b><p>Dragging the slider on a country adds a change of its own for that country and season. Your other changes stay in the list and the total includes it. Dragging back to today's number removes it again.</p></div>
+
+  <h3 id="t1-add"><span class="n">4</span> Add a change: the four forms</h3>
+  <p>One dialog, four tabs along the top. Every form builds a change, then the server runs it. If the engine cannot honour it, the reason appears in red inside the dialog and the dialog stays open, with the button reading "Calculating…" while it works. Close it with ×, Cancel, Esc, or by clicking outside. When editing, the form-type tabs are hidden and the button reads "Save change".</p>
+
+  <div class="grid2">
+  <div class="card">
+    <h4 style="margin-top:0">1 · Change a route</h4>
+    <p>Alter one route that exists today.</p>
+    <ul>
+      <li><strong>Country</strong>: the 33 with flights.</li>
+      <li><strong>Route</strong>: city and airline, with the months it flies if not all year.</li>
+      <li><strong>Change</strong>: choose <em>Flights a week</em> or <em>Seats per plane</em> and enter the new value (prefilled with today's).</li>
+      <li><strong>When</strong>: from and to month. It starts with the months the route actually flies.</li>
+    </ul>
+    <p class="hint">A hint shows today's flights, seats per plane and months. Set flights to 0 to cancel the route. Limits: 0 to 200 flights, 1 to 600 seats. Entering today's number is refused.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">2 · Open a new route</h4>
+    <p>Add a route that is not in the data. Works for any country, including the 12 nationalities with no flights in the data.</p>
+    <ul>
+      <li><strong>Country</strong>, <strong>City</strong> (prefilled with the country's main city), <strong>Airline</strong> (or "Any airline", the country's usual passenger mix).</li>
+      <li><strong>Flights a week</strong>: 1 to 100.</li>
+      <li><strong>Plane</strong>: Narrowbody (174 seats) or Widebody (302 seats).</li>
+      <li><strong>When</strong>: from and to month.</li>
+      <li><strong>Passenger mix: set it yourself</strong> (optional): seats filled % and the % who end their trip in Abu Dhabi, each 1 to 100.</li>
+    </ul>
+    <p class="hint">Left blank, the mix comes from that airline's own routes; the hint shows it (e.g. Etihad fills about 89% of seats and 26% end their trip here). For a country without flights, the hotel response is borrowed from other markets, about 0.048 check-ins per added seat.</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">3 · Planes and connections</h4>
+    <p>Change how the chain behaves across many routes at once.</p>
+    <ul>
+      <li><strong>What changes</strong>: <em>How full planes are</em> (change in passengers per seat, %) or <em>Passengers connecting onwards</em> (change in the connecting share, in percentage points).</li>
+      <li><strong>Markets</strong>: all markets with flights, a region, or one country.</li>
+      <li><strong>Value</strong> (prefilled +5 or −5) and <strong>When</strong>.</li>
+    </ul>
+    <p class="hint">Planes are 87% full on average and a route cannot fill beyond its seats (capped). On average 52% of passengers connect onwards; a negative number means fewer connect and more stay. Limits: −99 to 100 (%), or −100 to 100 (points), not 0. If a share would leave 0–100% for some country the dialog says which one (for example, Kazakhstan's connecting share is only 5%).</p>
+  </div>
+  <div class="card">
+    <h4 style="margin-top:0">4 · Demand and stays</h4>
+    <p>Assumptions about causes other than flights. These strips are marked as assumptions.</p>
+    <ul>
+      <li><strong>What changes</strong>: <em>Demand</em> (hotel check-ins not caused by flights, %) or <em>Length of stay</em> (average stay, %).</li>
+      <li><strong>Guests</strong>: all guests, international guests, UAE residents, a region, or one country.</li>
+      <li><strong>Value</strong> (−99 to 500, not 0) and <strong>When</strong>.</li>
+    </ul>
+    <p class="hint">Use demand for travel advisories, visas, events and regional conditions. Stay length applies to guests checking in during those months. Neither is estimated from the flight data, so their range covers only the normal-year uncertainty.</p>
+  </div>
+  </div>
+  <div class="callout"><b class="t">Shortcuts into the forms</b><p>Clicking a country with no flights on the map or list opens the new-route form with that country and its main city filled in. In Tab 2, clicking a heat-map cell or "Add … flights a week to the simulator" loads a ready-made change straight into the list.</p></div>
+
+  <h3 id="t1-resp"><span class="n">5</span> Check-in response: Low, Central, High</h3>
+  <p>In the left panel, below the changes, a three-way switch sets how strongly hotel check-ins follow inbound passengers. That is the single estimated step in the chain, so this switch shows how much your answer depends on it.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Setting</th><th>What it means</th><th>10% more inbound passengers gives</th><th>Countries without flights</th></tr></thead>
+    <tbody>
+      <tr><th>Low</th><td>The low end of the 80% range</td><td class="num">+1.9% check-ins</td><td class="num">0.022 check-ins per added seat</td></tr>
+      <tr><th>Central</th><td>The central estimate (default)</td><td class="num">+3.0% check-ins</td><td class="num">0.048 check-ins per added seat</td></tr>
+      <tr><th>High</th><td>The high end of the 80% range</td><td class="num">+4.1% check-ins</td><td class="num">0.103 check-ins per added seat</td></tr>
+    </tbody></table></div>
+  <ul style="margin-top:14px">
+    <li>The note under the switch always states the current value in words.</li>
+    <li>Switching re-runs everything on screen: every strip's number, the total, the map, the months, the slider, and the comparison. The label above the result gains "(low response)" or "(high response)", and the range text says "at the low check-in response".</li>
+    <li>It does not affect demand and stay-length changes, which are one for one by definition.</li>
+    <li>The 80% range is always drawn around the result you are looking at. The Low and High ends are for reading the sensitivity, not a replacement for the range.</li>
+    <li>Downloads carry the response (a <span class="k">check_in_response</span> column in the CSV, a <span class="k">response</span> field in the JSON).</li>
+  </ul>
+  <div class="grid2" style="margin-top:6px">
+    <div class="card"><h4 style="margin-top:0">Etihad's 2026 launches</h4>
+      <p class="num"><span class="k">Low</span> +22,600 <span class="hint">(+19,600 to +53,800)</span><br><span class="k">Central</span> +37,100 <span class="hint">(+21,800 to +54,700)</span><br><span class="k">High</span> +52,800 <span class="hint">(+21,900 to +61,400)</span></p></div>
+    <div class="card"><p style="margin:0">So the same set of new routes is worth between about 23,000 and 53,000 guest nights depending on how strongly check-ins follow passengers. That spread is real uncertainty, and the default range already includes it.</p></div>
+  </div>
+
+  <h3 id="t1-lever"><span class="n">7</span> The seats lever (the slider)</h3>
+  <p>The strip across the top of the main area is the fastest way to ask "what if one country's flights change?". It reads as a sentence: <em>Add a change: flights from [country] in [season]</em>.</p>
+  <div class="use"><b>How to use it</b>
+    <ol>
+      <li>Pick a <strong>country</strong> from the list. It holds the 33 countries with flights, in alphabetical order.</li>
+      <li>Pick a <strong>season</strong>: <span class="seg-demo"><span class="on">Winter</span><span>Summer</span><span>Whole year</span></span>. Hover for the months: Winter is Nov 2026 to Feb 2027, Summer is Jun to Sep 2026, Whole year is Mar 2026 to Feb 2027.</li>
+      <li><strong>Drag the slider.</strong> It runs from zero flights (cancel everything) up to about three times today's flights. Each step is one whole weekly flight, spread across the country's current routes.</li>
+      <li><strong>Read the label</strong> on the right: "56 flights a week", with "today 50; +5 a week, +10% of seats" underneath. At today's value it says "drag to add this as a new change".</li>
+      <li><strong>Let go.</strong> A full run confirms the number and the month bars animate in once.</li>
+    </ol>
+  </div>
+  <ul>
+    <li><strong>The track.</strong> A darker segment marks the range the model was tested on. A small tick marks today's flights. Past the segment, the label adds "Beyond the tested range: extended, not estimated", and the stream is hatched.</li>
+    <li><strong>It is live.</strong> During a drag the stream, big number, range, map, list, months and the strip all update every frame. No network request is made while dragging.</li>
+    <li><strong>Why.</strong> While you use the slider, a "Why" line under the result explains the effect in words for that country. Example for the United Kingdom: it sends 1.01 hotel check-ins per inbound passenger on its own flights today; each extra inbound passenger adds 0.31, a little less with every added flight. When you cut flights, the line says each lost passenger removes only 0.39, because many travellers switch to other routes, through Dubai or a connection.</li>
+    <li><strong>It follows what is on screen.</strong> Select a strip about one country and the lever points at that country and season. Click a country on the map or list and the lever jumps there, keeping the season.</li>
+    <li><strong>The slider is disabled</strong> for a moment while a curve loads, for example after switching country or check-in response.</li>
+  </ul>
+  <div class="grid2">
+    <div class="card"><h4 style="margin-top:0">United Kingdom, winter (50 flights a week today)</h4>
+      <p class="num">+5 flights a week: <span class="gain">+12,600</span> guest nights <span class="hint">(+6,970 to +18,300)</span><br>
+      Cancel all flights: <span class="loss">−161,000</span> <span class="hint">(−324,000 to −92,200)</span><br>
+      Triple the flights: <span class="gain">+180,000</span> <span class="hint">(+94,300 to +272,000)</span></p></div>
+    <div class="card"><p style="margin:0">Notice the diminishing return: the first 5 added flights bring about 2,500 guest nights each, while the average across 100 added flights is about 1,800. The two extremes lie beyond the tested range of −29% to +109% inbound passengers, so they are flagged and carry wider ranges.</p></div>
+  </div>
+
+  <h3 id="t1-result"><span class="n">8–10</span> The result</h3>
+  <h4>Label, pin button and sentence</h4>
+  <ul>
+    <li><strong>The small capitalised label</strong> above everything names what the result is for, e.g. "ETIHAD'S 2026 LAUNCHES", "UNITED KINGDOM FLIGHTS, WINTER", "SCENARIO TOTAL" or "NORMAL YEAR". Switching the check-in response adds "(low response)" or "(high response)".</li>
+    <li><strong>Pin as A to compare</strong> sits beside the label. Once something is pinned it reads "Replace A with this".</li>
+    <li><strong>The sentence</strong> reads the chain aloud: "196,746 extra seats bring about 13,000 more hotel check-ins: +37,100 guest nights (80% range +21,800 to +54,700)." It turns orange and says "fewer" for losses. For a preset, an extra line gives the context, such as "Their announced return is worth the opposite: about +78,600 guest nights by February."</li>
+  </ul>
+  <h4>The seat stream</h4>
+  <p>The dark panel is the one picture to remember. Seats flow in from the left and pass four gates: <strong>Seats</strong>, <strong>Arriving passengers</strong>, <strong>Inbound passengers</strong>, <strong>Hotel check-ins</strong>. Above each gate are its name, its number, and the ratio that produced it ("87% of seats filled", "23% end their trip here", "0.32 per inbound passenger"). The fifth step, guest nights, is the outcome column on the right.</p>
+  <ul>
+    <li><strong>Shape is exact.</strong> Every band is to scale against the others, because the ratios are the model's own.</li>
+    <li><strong>Exits.</strong> What drops out turns downward and fades: empty seats, connecting passengers, and inbound passengers who add no hotel stay. Each exit is labelled with its share, for example "13% of seats fly empty".</li>
+    <li><strong>The last gate widens.</strong> What is left checks in and widens into the nights each stay lasts, shown in a stronger shade.</li>
+    <li><strong>Dots</strong> are scattered through the bands and exits in the same proportions. They add texture, not data.</li>
+    <li><strong>Size.</strong> While you drag the slider the whole stream grows or shrinks with the change (on a square-root scale, so small changes stay readable). Proportions never change.</li>
+    <li><strong>Hatched</strong> bands mean the change is beyond the tested range.</li>
+    <li><strong>No flights in the scenario?</strong> A message replaces the flow: "No flights change in this scenario, so no seats flow through. The effect starts at the hotel." (demand only), "…guests stay longer or shorter than usual." (stay only), or "Nothing changes: this is the normal year."</li>
+  </ul>
+  <h4>The outcome column</h4>
+  <ul>
+    <li><strong>The big number</strong> is the change in guest nights. Estimates are shown to three significant figures.</li>
+    <li><strong>"from 13,000 check-ins × 2.85 nights each"</strong> shows how it was built.</li>
+    <li><strong>The range bar.</strong> A dark track with a coloured segment from the low to the high end of the 80% range, a white dot at the central value, and a small tick at zero. The text reads "80% range +21,800 to +54,700". For losses the bar runs the other way.</li>
+    <li><strong>Occupancy line.</strong> "About +0.4 occupancy points in Jan 2027": the month where the change moves occupancy most, on the hotel statistics' basis (34,526 rooms).</li>
+    <li><strong>"For every 100 extra seats"</strong> line below the stream summarises the chain per seat: 87 passengers, 21 end their trip in Abu Dhabi, 6.61 check in, 18.9 guest nights (Etihad's scenario).</li>
+  </ul>
+
+  <h3 id="t1-compare"><span class="n">6, 11</span> Compare with A</h3>
+  <div class="use"><b>How to use it</b>
+    <ol>
+      <li>Get a result you want to keep on screen. Press <strong>Pin as A to compare</strong>. A card appears in the left panel (a dark "A" tag, the name, and its guest nights).</li>
+      <li>Change something: pick another preset, drag the slider, add a change, or switch the check-in response.</li>
+      <li>A table appears below the stream: <strong>Compared with A</strong>, with columns <em>A</em>, <em>Now</em> and <em>Now − A</em>, and rows for guest nights (with each 80% range), hotel check-ins, inbound passengers and seats. The difference column is blue when Now is higher, orange when lower, and "same" when equal.</li>
+      <li>On the month chart, A shows as a short dark tick on every month's bar.</li>
+      <li>Press <strong>Replace A with this</strong> to repin, or <strong>Unpin A</strong> (in the table header, or × on the card) to clear it.</li>
+    </ol>
+  </div>
+  <p>Guest-night and check-in differences are compared at three significant figures, so tiny wobbles read as "same" rather than as a false difference.</p>
+
+  <h3 id="t1-where"><span class="n">12</span> Where the guests come from</h3>
+  <p>Heading: "Where the guests come from", with the hint "By guest nationality, not flight origin".</p>
+  <h4>The map</h4>
+  <ul>
+    <li><strong>Projection.</strong> The world as seen from Abu Dhabi: distance from the centre is flying distance. Dashed rings mark 7,000 km and 12,000 km (a 3,000 km ring is drawn without a label).</li>
+    <li><strong>Each nationality sits at its largest city.</strong> Lines run from Abu Dhabi to every market whose guests change, with thickness by size of change.</li>
+    <li><strong>Circles.</strong> Area follows the size of the change in guest nights. Blue is more, orange is fewer. Grey dots are markets with no change. When the slider is on a market that nothing else changes, it shows as a larger grey dot.</li>
+    <li><strong>Labels.</strong> The three largest changes are labelled, placed so they never cover the distance labels or each other.</li>
+    <li><strong>Hover</strong> any dot for its name and change, plus "Click to change its flights" or "Click to open a new route".</li>
+    <li><strong>Click</strong> a country with flights to point the slider at it. Click a country with none to open the new-route form for it.</li>
+  </ul>
+  <h4>The list</h4>
+  <ul>
+    <li>The seven largest changes, each with its guest nights and a small bar scaled to the largest. Beneath, "and N more markets".</li>
+    <li>Rows work like dots: click or press Enter. "UAE residents" appears in the list when affected but is not clickable, since it has no flights.</li>
+  </ul>
+  <p class="callout" style="padding:12px 16px"><b class="t">Why nationality, not flight origin</b>The note under the panel explains that a country's flights are linked to its nationals' hotel stays by the response measured in the data, which already counts other passports on board and nationals arriving by other routes.</p>
+
+  <h3 id="t1-when"><span class="n">13</span> When they stay</h3>
+  <p>Two views, switched by the <span class="seg-demo"><span class="on">By month</span><span>By day</span></span> control.</p>
+  <h4>By month</h4>
+  <ul>
+    <li><strong>One bar per month</strong>, March 2026 to February 2027: the change in guest nights (blue up, orange down) with a vertical whisker for the 80% range.</li>
+    <li><strong>Hatched bars</strong> are from October 2026. They are more than seven months beyond the data, so the normal year is less certain there. The legend says so.</li>
+    <li><strong>Hover</strong> a month for its figure and range, in the form "Jan 2027: +N guest nights (80% range +N to +N)".</li>
+    <li><strong>Scenario A ticks.</strong> The pinned scenario's value is a dark tick across each bar.</li>
+    <li><strong>Animation.</strong> After a confirmed result the bars grow in left to right once (0.6 seconds). Never while dragging, never with reduced motion on.</li>
+    <li>Axis labels switch to millions (for example 1.5M) when values are large.</li>
+  </ul>
+  <h4>By day</h4>
+  <ul>
+    <li><strong>Top chart:</strong> hotel guests each night. A grey line for the normal year, a coloured line for your scenario, and a dashed line for the highest level ever recorded (61,233 guests on 6 June 2025).</li>
+    <li><strong>Bottom chart:</strong> the change in guests each night, as bars.</li>
+    <li><strong>Hover</strong> anywhere to read one night: "Thu 12 Nov 2026: N guests (+N vs normal year)".</li>
+    <li><strong>While dragging</strong> the day chart keeps the last confirmed picture and a note says "The nights below update when you let go of the slider." The numbers arrive with the confirming run.</li>
+    <li>Use it to spot whether a scenario pushes any night above the record, which is also flagged in the notes.</li>
+  </ul>
+
+  <h3 id="t1-notes"><span class="n">!</span> Warnings and notes</h3>
+  <ul>
+    <li><strong>Warnings</strong> (orange "!" box, shown above the comparison) flag results to be careful with, such as a scenario above the record guests in-house.</li>
+    <li><strong>"About this result: N notes on how it was calculated"</strong> is a collapsed list at the bottom. It opens with a click. Typical notes:
+      <ul>
+        <li>Share of the change that falls from October 2026, beyond the data.</li>
+        <li>A change shorter than four weeks: the seat lever was measured on month-long changes, so the effect is indicative.</li>
+        <li>Aircraft assumed where a source named none (narrowbody 174, widebody 302).</li>
+        <li>Countries with no flights in the data use the borrowed new-route rate (0.0478 check-ins per added seat, 80% range 0.0222 to 0.103).</li>
+        <li>Where a new route's load factor and local share came from (the airline's own routes in that market, else its Abu Dhabi network, else the market).</li>
+        <li>Changes beyond the tested range of inbound passengers (−29% to +109%): extended in a straight line, not estimated, so the range is wider.</li>
+        <li>That demand and stay-length changes are assumptions you set.</li>
+      </ul></li>
+    <li>While a big scenario runs (more than about 150 ms) the panels dim and the cursor shows progress.</li>
+    <li>If a request fails, the sentence area says "This could not be calculated:" followed by the reason.</li>
+  </ul>
+
+  <h3 id="t1-down"><span class="n">6</span> Downloads</h3>
+  <ul>
+    <li><strong>Download results (CSV)</strong>: the result you are looking at, by market and month, with the check-in response as a column. The file is named after the scenario. The button reads "Preparing…" while it builds.</li>
+    <li><strong>Download scenario (JSON)</strong>: the name, the response, and the list of changes. Use it to document or re-create a scenario, or to send it to the API.</li>
+  </ul>
+  <p>Both download what is on screen: the selected change, or the total when "Scenario total" is selected.</p>
+</section>
+
+<!-- ============================================================ PRESETS -->
+<section id="presets">
+  <h2 class="sec">The four scenarios</h2>
+  <p class="lede">Each preset is a sourced scenario built from the project's own research data. Results below are at the central check-in response.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Scenario</th><th>What it contains</th><th class="r">Guest nights</th><th>80% range</th></tr></thead>
+    <tbody>
+      <tr><th>Etihad's 2026 launches</th><td>Etihad's new routes into the markets in 2026, 11 changes, each with a published source. Loads when the page opens.</td><td class="r gain">+37,100</td><td class="num">+21,800 to +54,700</td></tr>
+      <tr><th>European carriers stay away</th><td>British Airways, Eurowings and Wizz Air do not come back on 24–25 October as announced. 3 changes. Its note says their return is worth the opposite, about +78,600 by February.</td><td class="r loss">−78,600</td><td class="num">−122,000 to −48,100</td></tr>
+      <tr><th>March 2026, replayed</th><td>The first war month: Etihad's interim schedules, the shock to demand, and longer stays. 325 changes. Flights explain 26%–36% of the fall in check-ins; the rest is the direct hit on demand.</td><td class="r loss">−392,000</td><td class="num">−519,000 to −317,000</td></tr>
+      <tr><th>A new twice-weekly route</th><td>The brief's own question: Etihad, 2 widebody flights a week from Mexico (no flights in the data), Nov 2026 to Feb 2027.</td><td class="r gain">+1,660</td><td class="num">+596 to +3,660</td></tr>
+    </tbody></table></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h4 style="margin-top:0">Etihad, drawn through the chain</h4>
+      <p class="num">+196,746 seats → +172,114 passengers → +40,376 inbound → +13,000 check-ins → +37,100 guest nights. Only 23% of Etihad passengers end their trip here, because it is a hub airline. About 60% of this change falls from October 2026, which is flagged.</p></div>
+    <div class="card"><h4 style="margin-top:0">March 2026, drawn through the chain</h4>
+      <p class="num">−865,783 seats → −669,172 passengers → −377,026 inbound → −174,000 check-ins → −392,000 guest nights. The stream turns orange and the sentence says "fewer".</p></div>
+  </div>
+  <p class="hint" style="margin-top:12px">The new-route preset is a single change, so Edit works on it: change the city, airline, plane or frequency straight away.</p>
+</section>
+
+<!-- ============================================================ TAB 2 -->
+<section id="tab2">
+  <h2 class="sec"><span class="tag">TAB 2</span> What moves guests</h2>
+  <p class="lede">Four answers, all computed from the same engine as Tab 1. The tab loads the first time you open it.</p>
+  <div class="callout"><b class="t">The headline</b><p>"Of the flight levers, connecting passengers matter most: 1% fewer is 0.44% more guest nights, 2.3 times what 1% more seats gives (0.19%). Demand and length of stay move guest nights one for one by definition: making up a 10% fall in demand with seats alone would take about 40% more seats."</p></div>
+
+  <h3><span class="n">1</span> Which lever moves guest nights most?</h3>
+  <p>Each lever is moved 10% up and 10% down for the whole year (March 2026 to February 2027). Each row is a tornado: a bar for each direction with a whisker for the 80% range and the figure at the end. Under each name is a short description and the elasticity ("1% more: +0.19% guest nights").</p>
+  <div class="ranks" aria-hidden="true">
+    <div class="rk"><div class="nm"><b>Demand not caused by flights</b></div><div class="bars"><i class="dn" style="width:100%"></i><i class="up" style="width:100%"></i></div><div class="vals">−1.51M / +1.51M · 1.00</div></div>
+    <div class="rk"><div class="nm"><b>Length of stay</b></div><div class="bars"><i class="dn" style="width:100%"></i><i class="up" style="width:100%"></i></div><div class="vals">−1.51M / +1.51M · 1.00</div></div>
+    <div class="rk"><div class="nm"><b>Passengers connecting onwards</b></div><div class="bars"><i class="dn" style="width:49%"></i><i class="up" style="width:38%"></i></div><div class="vals">+579,000 / −740,000 · 0.44 (opposite)</div></div>
+    <div class="rk"><div class="nm"><b>Seats</b></div><div class="bars"><i class="dn" style="width:20%"></i><i class="up" style="width:18%"></i></div><div class="vals">−295,000 / +276,000 · 0.19</div></div>
+    <div class="rk"><div class="nm"><b>How full planes are</b></div><div class="bars"><i class="dn" style="width:20%"></i><i class="up" style="width:13%"></i></div><div class="vals">−295,000 / +203,000 · 0.19</div></div>
+  </div>
+  <p class="hint" style="margin-top:-6px">Illustrative copy of the Tab 2 chart; the first value is the −10% case, the second the +10% case, then the elasticity.</p>
+  <ul>
+    <li><strong>Connecting onwards runs the other way.</strong> More connecting passengers means fewer hotel guests, so +10% reduces guest nights. The row says "opposite" in the label (the elasticity is shown with a minus sign).</li>
+    <li><strong>Sorted by elasticity.</strong> Demand and stay length tie at 1.00, followed by connecting (0.44), seats and how full planes are (0.19 each).</li>
+    <li><strong>Daggers (†, ‡, §)</strong> on a value mean part of that change goes beyond the tested range or is capped. The footnote under the chart says which. For instance, planes cannot fill beyond their seats, so +10% fuller planes gives less than −10% takes away.</li>
+    <li>A scope line says the flight levers act only through flights: nationalities with flights make up 61% of guest nights, UAE residents 35%.</li>
+  </ul>
+
+  <h3><span class="n">2</span> Where and when a seat is worth the most</h3>
+  <p>A heat map of <strong>guest nights per 1,000 seats</strong> for one extra daily narrowbody (174 seats a flight), by country and month. It tells you which markets and months give the most hotel nights per seat.</p>
+  <div class="heatdemo" aria-hidden="true">
+    <span style="background:#EDF3F6;color:#15222A">under 100</span><span style="background:#D3E5EC;color:#15222A">100</span><span style="background:#AECFDB;color:#15222A">200</span><span style="background:#86B8CB;color:#15222A">300</span><span style="background:#4F9AB5;color:#15222A">450</span><span style="background:#1D7C9C;color:#fff">650</span><span style="background:#0A5873;color:#fff">900 +</span>
+  </div>
+  <div class="use"><b>How to use it</b>
+    <ol>
+      <li><strong>Read the table.</strong> Rows are countries (the 33 with flights first, then those without), columns are the twelve months and a Year column. The top row, "All markets with flights", is the average. Each cell shows the number and a shade from the seven steps above.</li>
+      <li><strong>Point at a cell</strong> (or tab to it) to read it in the line below: "China, [month]: one extra daily narrowbody (… seats) brings about N guest nights (80% range … to …), X per 1,000 seats."</li>
+      <li><strong>Click a cell</strong> to load exactly that case into Tab 1 as a new route for that month. The simulator's result equals the cell (tested).</li>
+      <li><strong>Move with the arrow keys</strong> between cells. The grid is one tab stop.</li>
+      <li><strong>"Show all 45 markets"</strong> expands the list from the first 10 flight markets. It then reads "Show fewer markets".</li>
+    </ol>
+  </div>
+  <ul>
+    <li><strong>A small triangle in the cell's top-right corner</strong> means it is extended beyond the tested range, or capped by local passengers. The cell's read-out says which.</li>
+    <li><strong>† beside a country</strong> means most of its months go beyond the tested range. The footnote says its figure is extended in a straight line: read it as direction and size, not a forecast.</li>
+    <li><strong>The grey group row</strong> reads "No flights from these countries in the data: the hotel response is borrowed from other markets".</li>
+    <li>Cells where the country has no flights that month start from a full cancellation, and the read-out says so.</li>
+  </ul>
+  <div class="grid2">
+    <div class="card"><h4 style="margin-top:0">Which country</h4><p class="num">One extra daily narrowbody from China brings about <strong>853</strong> guest nights per 1,000 seats, the most of any country within the tested range. From Qatar, <strong>59</strong>. A seat's worth differs about 14-fold between markets.</p></div>
+    <div class="card"><h4 style="margin-top:0">Which month</h4><p class="num">A seat added in April brings about <strong>317</strong> guest nights per 1,000 seats on average; one added in June, <strong>208</strong> (34% less).</p></div>
+  </div>
+
+  <h3><span class="n">3</span> How many flights does a target need?</h3>
+  <p>The simulator run backwards, as a fill-in sentence:</p>
+  <p class="card" style="max-width:76ch;font-size:17px">To win <span class="k">10,000</span> more guest nights from <span class="k">United Kingdom ▾</span> in <span class="k">Winter ▾</span>, Abu Dhabi needs about <strong>4</strong> more flights a week <span class="k">on today's routes ▾</span>.</p>
+  <ul>
+    <li><strong>Target.</strong> Type any number above 0 (commas welcome; it re-formats when you leave the field). Zero, negatives or text show "Enter a number of extra guest nights above 0."</li>
+    <li><strong>Country.</strong> Any of the 45 countries.</li>
+    <li><strong>When.</strong> A season (Winter, Summer, Whole year) or a single month.</li>
+    <li><strong>Kind of flights.</strong> <em>On today's routes</em>, <em>on a new narrowbody route</em> or <em>on a new widebody route</em>. A country with no flights can only take a new route, so "today's routes" is switched off for it.</li>
+    <li>It answers on its own as you type or change a choice.</li>
+    <li><strong>The detail line</strong> gives the 80% range of flights (3 to 7 in the example), how many flights the country has today in those months, what that is as extra seats, and a note if the answer goes beyond the tested range.</li>
+    <li><strong>"Add … flights a week to the simulator"</strong> loads the answer into Tab 1 as a real change. It is disabled whenever the question changes, so you never add a stale answer.</li>
+    <li>If the target is out of reach of what the simulator accepts, it says "more than N" and explains.</li>
+  </ul>
+  <p class="hint">Another example: 10,000 guest nights from Mexico in winter needs about 21 flights a week on a new narrowbody route (80% range 9 to 58). Most of the difference from the United Kingdom is that a new route from a country with no flights uses the borrowed, smaller response per seat.</p>
+
+  <h3><span class="n">4</span> What a planner should do differently</h3>
+  <p>Four rules, each with the numbers it rests on:</p>
+  <ol>
+    <li><strong>Rank routes by hotel nights per seat, not by seats.</strong> China 853 per 1,000 seats, Qatar 59: about 14-fold. The table also ranks Kazakhstan (965) higher, marked †, which is an extension beyond the tested range.</li>
+    <li><strong>Time new capacity for the strong months.</strong> April 317, June 208 (34% less).</li>
+    <li><strong>Ask airlines how many passengers stay, not only how many seats.</strong> 52% connect onwards on average; 1% fewer connecting is worth 0.44% more guest nights, 2.3 times what 1% more seats is worth (0.19%).</li>
+    <li><strong>Work on demand and length of stay as hard as on flights.</strong> 1% more of either is worth 1.00% more guest nights, 5.3 times seats. Making up a 10% fall in demand with seats alone would take about 40% more seats (80% range 28% to 71%).</li>
+  </ol>
+</section>
+
+<!-- ============================================================ TAB 3 -->
+<section id="tab3">
+  <h2 class="sec"><span class="tag">TAB 3</span> How we know</h2>
+  <p class="lede">The evidence, not a claim. Everything here is the frozen back-test and the supporting analysis, served read-only: nothing is re-run when you open the tab.</p>
+  <div class="callout"><b class="t">The headline</b><p>"Trained on earlier years, then given only the flights that actually operated and the calendar, never the hotel figures it was predicting, the simulator rebuilt monthly international guest nights within 3.4% and 6.7% of what hotels reported, in two 7-month periods it had not seen. One country at a time it is about 18% off, a little better than repeating last year (23%, 20%), so country figures carry wider ranges."</p></div>
+
+  <h3><span class="n">1</span> Four numbers</h3>
+  <p>A row of cards. Pairs of numbers are the two held-out periods, in order. The error is WMAPE: the total gap divided by the total reported.</p>
+  <div class="stat-row">
+    <div class="stat"><small>Monthly international guest nights</small><span class="v">3.4% · 6.7%</span><span class="d">Same day last year: 17.7% · 12.2%. How far the rebuilt month is from the reported one.</span></div>
+    <div class="stat"><small>One country at a time, month by month</small><span class="v">18.5% · 18.3%</span><span class="d">Same day last year: 22.8% · 19.5%. Better, but not by much. This is why country figures carry wider ranges.</span></div>
+    <div class="stat"><small>Seat changes → check-ins, unseen months</small><span class="v">1.00</span><span class="d">95% range 0.47 to 1.63, 31 countries. Predicted against actual change (1.00 is the right size). Removes 14% of the squared error of "every country grows alike"; "one passenger = one guest" adds 31%.</span></div>
+    <div class="stat"><small>Actual inside the 80% range</small><span class="v">80% · 81%</span><span class="d">Market-months, with the range taken from the other period. The share of country-months where what hotels reported fell inside the range shown.</span></div>
+  </div>
+
+  <h3><span class="n">2</span> Reported against rebuilt, month by month</h3>
+  <p>An interactive chart. The two held-out periods are <strong>Aug 2024 – Feb 2025</strong> (model trained to Jul 2024) and <strong>Jan 2025 – Jul 2025</strong> (trained to Dec 2024).</p>
+  <div class="use"><b>How to use it</b>
+    <ol>
+      <li>Pick what to <strong>Show</strong> from the list: all international guests, or any of 46 groups (45 nationalities and UAE residents). Countries with no flights in the data are marked.</li>
+      <li>Pick the <strong>period</strong> with the two-way switch.</li>
+      <li>Read the chart: a <strong>line</strong> for what hotels reported, a <strong>second line</strong> for what the model rebuilt from flights and normal stays, and a <strong>shaded band</strong> for the 80% range. Reported months are dark dots; rebuilt months are blue dots. A reported month that falls outside the band is drawn as a hollow dot with an orange outline.</li>
+      <li>Read the sentence under it: "[Country], [period]: the rebuilt month is off by 3.4% on average (WMAPE), and the reported month fell inside the 80% range in 6 of 7 months. The model was trained to Jul 2024 and never saw these months."</li>
+      <li>Open <strong>Show the numbers</strong> for a table of month, reported, rebuilt and range.</li>
+    </ol>
+  </div>
+  <p class="hint">The chart has a screen-reader description listing every month's figures. Where a country's range needs a caveat, a note appears at the end of the sentence.</p>
+
+  <h3><span class="n">3</span> Flights and guests do not count the same people</h3>
+  <p>This is the data catch in the brief: in the flight data "country" is where the plane departed; in the hotel data it is the guest's passport. A bar table shows check-ins in two holiday months against a normal month for nine passports. Bars to the right of centre are more, to the left are fewer.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Passport</th><th class="r">National Day month</th><th class="r">Eid month</th></tr></thead>
+    <tbody>
+      <tr><th>UAE residents</th><td class="r">×1.30</td><td class="r">×1.76</td></tr>
+      <tr><th>Philippines</th><td class="r">×0.82</td><td class="r">×2.18</td></tr>
+      <tr><th>India</th><td class="r">×0.69</td><td class="r">×1.21</td></tr>
+      <tr><th>Pakistan</th><td class="r">×0.79</td><td class="r">×1.59</td></tr>
+      <tr><th>Egypt</th><td class="r">×0.68</td><td class="r">×1.46</td></tr>
+      <tr><th>Lebanon</th><td class="r">×0.94</td><td class="r">×1.61</td></tr>
+      <tr><th>Saudi Arabia</th><td class="r">×0.48</td><td class="r">×2.64</td></tr>
+      <tr><th>United Kingdom</th><td class="r">×0.90</td><td class="r">×0.94</td></tr>
+      <tr><th>Germany</th><td class="r">×0.86</td><td class="r">×0.72</td></tr>
+    </tbody></table></div>
+  <ul style="margin-top:14px">
+    <li>UAE residents of every passport form one group, "UAE residents" (49% of check-ins). On National Day, a holiday for residents only, that group rises ×1.30 while the Philippines, India, Pakistan and Egypt fall. Residents are not counted under their passport, and no flight change moves them.</li>
+    <li>On Eid, a Gulf-wide holiday, the same passports surge while the United Kingdom and Germany do not: many guests of one passport arrive from elsewhere in the Gulf.</li>
+    <li>So flights are joined to guests by country name, and the link is learned as a market response across 33 countries, not as a head count. Cancel all of a country's flights and about 62% of its check-ins still come.</li>
+  </ul>
+
+  <h3><span class="n">4</span> March 2026: the one month flights cannot explain</h3>
+  <p>In March 2026 hotel check-ins fell to 58% of a normal March. Flights alone explain 26% to 36% of that fall; the rest is a direct fall in demand (the war), which is a separate lever. The table shows eight world regions: normal March check-ins, then a bar with a marker for the reported March 2026 (as a share of normal) and a band for what flights alone would have given.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>World region</th><th class="r">Reported vs normal</th><th>What flights alone would give</th></tr></thead>
+    <tbody>
+      <tr><th>Europe</th><td class="r">40%</td><td class="num">76% to 79%</td></tr>
+      <tr><th>Asia (excl. Arab countries)</th><td class="r">59%</td><td class="num">66% to 81%</td></tr>
+      <tr><th>GCC</th><td class="r">26%</td><td class="num">66% to 67%</td></tr>
+      <tr><th>North and South America</th><td class="r">52%</td><td class="num">90% to 92%</td></tr>
+      <tr><th>Other Arab countries</th><td class="r">79%</td><td class="num">70% to 77%</td></tr>
+      <tr><th>UAE residents</th><td class="r">69%</td><td class="hint">no flight data to compare</td></tr>
+      <tr><th>Australia and New Zealand</th><td class="r">38%</td><td class="hint">no flight data to compare</td></tr>
+      <tr><th>Africa (excl. Arab countries)</th><td class="r">85%</td><td class="hint">no flight data to compare</td></tr>
+    </tbody></table></div>
+  <p class="hint" style="margin-top:10px">Each row also says how many of its markets have flights in the data. This is why the "March 2026, replayed" preset needs a demand change on top of the flight cuts.</p>
+
+  <h3><span class="n">5</span> Every assumption, and where to change it</h3>
+  <p>Nine rows: the step, what is assumed, the value, where it comes from, and where in the simulator you can change it.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Step</th><th>What we assume</th><th>Value</th><th>Source</th><th>You can change it</th></tr></thead>
+    <tbody>
+      <tr><th>Seats</th><td>Each route keeps last year's schedule for the same calendar month, unless the data show it ended or is new</td><td>Last year's schedule</td><td>Flight schedules at Abu Dhabi airport</td><td>Add, cancel or resize any route, or open a new one</td></tr>
+      <tr><th>Arriving passengers</th><td>Passengers per seat on each route; a plane cannot fill beyond its seats</td><td>87% on average</td><td>Passenger counts by route</td><td>"How full planes are", or per new route</td></tr>
+      <tr><th>Inbound passengers</th><td>Connecting passengers (transfer and transit) never reach a hotel</td><td>52% connect onwards on average</td><td>Passenger counts by route</td><td>"Passengers connecting onwards"</td></tr>
+      <tr><th>Hotel check-ins</th><td>How a country's check-ins respond when its inbound passengers change (ε)</td><td>10% more passengers: +3.0% check-ins (80% range +1.9% to +4.1%)</td><td>Estimated across 33 countries on monthly changes; tested from −29% to +109%</td><td>Shown as the 80% range on every result; Low / Central / High</td></tr>
+      <tr><th>Countries without flights</th><td>Check-ins per added seat where the data hold no flights from that country</td><td>0.048 (80% range 0.022 to 0.103)</td><td>New routes in other countries</td><td>Any country and airline; load factor and local share if known</td></tr>
+      <tr><th>Guest nights</th><td>Nights per check-in: each nationality's own stay, by season</td><td>Own stay by nationality and season</td><td>Hotel history, 2022 to Feb 2026</td><td>"Demand and stays": longer or shorter stays</td></tr>
+      <tr><th>Aircraft</th><td>Seats per flight for a new route or a bigger plane</td><td>174 narrowbody · 302 widebody</td><td>Aircraft in the schedule data</td><td>Narrowbody or widebody on any route</td></tr>
+      <tr><th>Normal year</th><td>The comparison: March 2026 to February 2027 on last year's schedules, without the 2026 war</td><td>Flagged from Oct 2026 (over 7 months past the data)</td><td>Frozen on the data to February 2026</td><td>"Demand and stays" for any shock</td></tr>
+      <tr><th>Occupancy</th><td>Guest nights are put on the hotel statistics' basis, then divided by room-nights</td><td>34,526 rooms · 1.50 to 1.72 guests a room · DCT nights 95% of SCAD's</td><td>SCAD hotel statistics</td><td>Fixed</td></tr>
+    </tbody></table></div>
+
+  <h3><span class="n">6</span> What this does not do, and two questions</h3>
+  <p>A plain list of limits (summarised in <a href="#limits">Limits to keep in mind</a>) and two questions the team would ask DCT Abu Dhabi:</p>
+  <ul>
+    <li>Is "UAE residents" every resident of the UAE, whatever the passport?</li>
+    <li>Are passport mix by route and arrivals through Dubai available? Either would sharpen the response for countries with many indirect guests.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ RECIPES -->
+<section id="recipes">
+  <h2 class="sec">Worked examples</h2>
+  <p class="lede">Six questions a planner might ask, and the shortest route to each answer. The figures are what the simulator returns today.</p>
+  <div class="grid2">
+    <div class="card"><h4 style="margin-top:0">"What would a new twice-weekly route from a country with no flights add?"</h4>
+      <ol>
+        <li>Click <strong>A new twice-weekly route</strong>.</li>
+        <li>Read <strong>+1,660</strong> guest nights (80% range +596 to +3,660): 10,359 seats, 495 check-ins.</li>
+        <li>Press Edit to change the airline, plane, or frequency.</li></ol></div>
+    <div class="card"><h4 style="margin-top:0">"What if an airline cuts its winter flights?"</h4>
+      <ol>
+        <li>Pick the country and <strong>Winter</strong> on the slider and drag left, or use the <em>Change a route</em> form for one airline's route.</li>
+        <li>For the UK, cancelling everything is <span class="loss">−161,000</span> (−324,000 to −92,200), beyond the tested range.</li>
+        <li>Check the By month view to see which winter months lose most.</li></ol></div>
+    <div class="card"><h4 style="margin-top:0">"What if demand falls 10% in Europe this winter?"</h4>
+      <ol>
+        <li>Add a change → <strong>Demand and stays</strong> → Demand, Guests: Europe, −10, Nov 2026 to Jan 2027.</li>
+        <li>Result: <span class="loss">−128,000</span> guest nights (−142,000 to −115,000), with no flights in the stream.</li>
+        <li>Compare with how many extra seats it would take to offset it in <a href="#tab2">Tab 2</a>.</li></ol></div>
+    <div class="card"><h4 style="margin-top:0">"How many flights do we need to win 10,000 nights?"</h4>
+      <ol>
+        <li>Open Tab 2, scroll to the fill-in sentence.</li>
+        <li>For the UK in winter: about 4 more flights a week on today's routes (3 to 7).</li>
+        <li>Press <strong>Add 4 flights a week to the simulator</strong> to see the full picture.</li></ol></div>
+    <div class="card"><h4 style="margin-top:0">"How much do we depend on the one estimated step?"</h4>
+      <ol>
+        <li>Load a scenario and note the number.</li>
+        <li>Switch the check-in response to <strong>Low</strong>, then <strong>High</strong>.</li>
+        <li>Etihad's launches run from +22,600 to +52,800 around +37,100.</li></ol></div>
+    <div class="card"><h4 style="margin-top:0">"Is plan A better than plan B?"</h4>
+      <ol>
+        <li>Build plan A and press <strong>Pin as A to compare</strong>.</li>
+        <li>Build plan B (another preset, the slider, or the form).</li>
+        <li>Read the Now − A column; month ticks show where they differ.</li>
+        <li>Download either as CSV or JSON for the record.</li></ol></div>
+  </div>
+</section>
+
+<!-- ============================================================ LIMITS -->
+<section id="limits">
+  <h2 class="sec">Limits to keep in mind</h2>
+  <p class="lede">The simulator is built to say what it knows and what it does not. These are the limits it states itself.</p>
+  <ul>
+    <li><strong>One country at a time is noisy.</strong> A single country's month is off by about 18%. Country figures carry wider ranges, and totals are more reliable.</li>
+    <li><strong>Abu Dhabi airport only.</strong> Guests arriving through Dubai or by road are inside the market response, not counted passenger by passenger. 6.6% of check-ins come from 12 nationalities with no flights in the data; they use the new-route response.</li>
+    <li><strong>Deep cuts are extended, not estimated.</strong> Below −29% inbound passengers the lever is a straight line. When Wizz Air left, check-ins fell more than it predicts at the central value; the range covers it.</li>
+    <li><strong>Demand shocks are not flights.</strong> War, advisories, visas and currency move guests directly. March 2026 shows it: use the demand lever.</li>
+    <li><strong>Stays change in a shock.</strong> In March 2026 guests stayed longer. Stays are normal unless you change them.</li>
+    <li><strong>Seats partly follow demand.</strong> Airlines add seats where demand rises, so a pure capacity decision may achieve less than the history suggests.</li>
+    <li><strong>No prices, no room limit.</strong> Rates and fares are not modelled. A scenario above the record 61,233 guests in-house is flagged.</li>
+    <li><strong>The normal year gets less certain.</strong> From October 2026 it is more than seven months past the data, and results are flagged (hatched bars, notes).</li>
+  </ul>
+  <div class="callout warn"><b class="t">Reading honestly</b><p>The range is not decoration. A planner should quote the range with the number, treat hatched or flagged results as direction and size rather than forecast, and use Low and High to see how much a conclusion depends on the estimated step.</p></div>
+</section>
+
+<!-- ============================================================ RUN -->
+<section id="run">
+  <h2 class="sec">Running it</h2>
+  <p class="lede">The simulator is a small web app: a Python server (FastAPI) and a hand-built page. It needs nothing from the internet once running.</p>
+  <div class="grid2">
+    <div class="card"><h4 style="margin-top:0">With Docker (one command)</h4>
+      <p><span class="k">docker compose up --build</span><br>then open <span class="k">http://localhost:8000</span></p>
+      <p class="hint">Or <span class="k">docker build -t seats-to-stays .</span> then <span class="k">docker run --rm -p 8000:8000 seats-to-stays</span>. The image is three-stage, runs as a non-root user with a health check, and holds only the 34 aggregated files the app needs (1.1 MB). No raw competition files, Excel files, or passenger- or guest-level tables are inside.</p></div>
+    <div class="card"><h4 style="margin-top:0">Without Docker</h4>
+      <p><span class="k">python3 -m venv .venv &amp;&amp; . .venv/bin/activate</span><br><span class="k">pip install -r requirements-app.txt</span><br><span class="k">PYTHONPATH=src python -m atp.api</span></p>
+      <p class="hint">Python 3.12 or 3.13. About 300 MB of memory; the page answers within seconds, and the preset scenarios are ready after about 10 seconds.</p></div>
+  </div>
+  <h3>The API behind the page</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><th><span class="k">GET /api/meta</span></th><td>Markets, routes, regions, aircraft, presets, seasons, check-in responses and the headline facts</td></tr>
+      <tr><th><span class="k">GET /api/presets/{id}</span></th><td>The list of changes in one preset (etihad, europe, march, new_route)</td></tr>
+      <tr><th><span class="k">POST /api/run</span></th><td>A scenario <span class="k">{"changes": […], "response": "central|low|high"}</span> returns the full result: chain, sentence, headline with range, occupancy, by market, by month, by day, notes</td></tr>
+      <tr><th><span class="k">GET /api/lever</span></th><td>The live seats lever: every slider position for one market and season, each equal to a full run</td></tr>
+      <tr><th><span class="k">GET /api/moves</span></th><td>Tab 2: lever ranking, market-by-month grid, planner rules</td></tr>
+      <tr><th><span class="k">GET /api/know</span></th><td>Tab 3: back-test, the country catch, March 2026, assumptions, limits</td></tr>
+      <tr><th><span class="k">POST /api/reverse</span></th><td>Flights a week needed for a target number of extra guest nights</td></tr>
+      <tr><th><span class="k">POST /api/export</span></th><td>A scenario as CSV by market and month</td></tr>
+      <tr><th><span class="k">GET /api/health</span></th><td>Ready, and whether the presets are computed</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:12px">A scenario the engine cannot honour returns a plain 422 with <span class="k">{"error": "…"}</span>. Inputs are bounded: seat changes −100% to 1,000%, flights per week 0 to 1,000, seats per flight 0 to 900, shares 0 to 1, points ±100. Text, true/false, NaN and infinity are refused. Interactive docs are at <span class="k">/api/docs</span>.</p>
+  <h3>Keyboard and accessibility</h3>
+  <ul>
+    <li>All text meets WCAG AA contrast, checked by an automated test across all three tabs.</li>
+    <li>Tab 2's heat map is one tab stop, with arrow keys between cells. Rows in the list of nationalities respond to Enter.</li>
+    <li>The dialog is a native modal: Esc closes it, focus stays inside while it is open.</li>
+    <li>Charts carry text descriptions for screen readers. Animation stops when the system asks for reduced motion.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ GLOSSARY -->
+<section id="glossary">
+  <h2 class="sec">Glossary</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><th>Guest nights</th><td>Hotel check-ins multiplied by the nights each stay lasts. The headline unit.</td></tr>
+      <tr><th>Check-in</th><td>One hotel stay beginning. A guest is counted once, on arrival.</td></tr>
+      <tr><th>Normal year</th><td>March 2026 to February 2027 on last year's flight schedules, without the 2026 war. The baseline every result is a change from.</td></tr>
+      <tr><th>Seats / load factor</th><td>Scheduled seats; the share of them filled with passengers (87% on average).</td></tr>
+      <tr><th>Inbound passenger / local passenger</th><td>A passenger who ends their trip in Abu Dhabi, as opposed to one who connects onwards (transfer and transit). The code and Tab 1 call the connecting share the "transfer share".</td></tr>
+      <tr><th>Check-in response (ε)</th><td>How much hotel check-ins rise for each 1% rise in inbound passengers. Central 0.31, with an 80% range of 0.20 to 0.43.</td></tr>
+      <tr><th>Per seat (borrowed) rate</th><td>Check-ins per added seat for countries with no flights in the data. Central 0.048.</td></tr>
+      <tr><th>Tested range</th><td>The size of change in inbound passengers (−29% to +109%) the response was measured on. Beyond it, results are extended in a straight line and flagged.</td></tr>
+      <tr><th>80% range</th><td>The range expected to hold the true change about four times in five. Combines response uncertainty and normal-year level error in quadrature.</td></tr>
+      <tr><th>WMAPE</th><td>Weighted mean absolute percentage error: total gap divided by total reported. The back-test's error measure.</td></tr>
+      <tr><th>Held-out period</th><td>A stretch of months the model was not trained on, used to test it.</td></tr>
+      <tr><th>Elasticity</th><td>The percent change in guest nights for a 1% change in a lever.</td></tr>
+      <tr><th>Narrowbody / widebody</th><td>Typical plane sizes in the data: 174 and 302 seats.</td></tr>
+      <tr><th>Occupancy points</th><td>The change in hotel occupancy, in percentage points, on the SCAD statistics' basis (34,526 rooms).</td></tr>
+      <tr><th>SCAD / DCT</th><td>Statistics Centre Abu Dhabi (hotel statistics); Department of Culture and Tourism Abu Dhabi (the challenge owner and the hotel data source).</td></tr>
+      <tr><th>Scenario A</th><td>A result you pin to compare against what you build next.</td></tr>
+    </tbody></table></div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p>This guide describes the simulator as built in Phase 4 (steps 4.1 to 4.10). All figures are the simulator's own outputs at the central check-in response unless a Low or High setting is stated. Data is aggregated and licensed for use within the ATP 2026 challenge only.</p>
+</footer>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  var current = null;
+  function set(id) {
+    if (id === current) return; current = id;
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (map[id]) map[id].setAttribute('aria-current', 'true');
+    var parent = map[id] && map[id].closest('ol.sub');
+    if (parent && parent.previousElementSibling) parent.previousElementSibling.setAttribute('aria-current', 'true');
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) set(e.target.id); });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  targets.forEach(function (t) { io.observe(t); });
+  set('start');
+})();
+</script>
+
+</body></html>
