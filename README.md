@@ -1,3 +1,80 @@
+# Seats2Stays: Flight-to-Hotel Demand Simulator for Abu Dhabi
+
+**Advanced Technology Pioneers (ATP) 2026, DCT Abu Dhabi track**
+
+*"How might we build a tool that predicts how flight changes affect hotel visits in Abu Dhabi?"*
+
+An interactive scenario simulator that turns changes in flights into Abu Dhabi into the change in hotel guest nights, by guest nationality and by month. A planner can add or cancel routes, resize planes, open new routes or assume a demand shock, and see the effect on hotel stays with an honest uncertainty range.
+
+**Project page:** https://uzair852.github.io/seats2stays/
+
+![Seats2Stays poster](screenshots/poster.jpg)
+
+## Results
+
+- **3.4% and 6.8% error** (WMAPE) on monthly international guest nights across two held-out periods the model never saw, against **17.7% and 12.2%** for simply repeating last year
+- Closer than last year in **12 of 14** monthly comparisons
+- Lower error than a **LightGBM** benchmark on the primary measure in both periods
+- **184 of 184** headline numbers reproduced exactly in a clean rebuild from the raw files, plus an independent review that re-derived 114 quantities with separate code
+- **263 automated tests**, including browser and accessibility (WCAG AA contrast) tests
+
+## How it works
+
+A change in seats is walked through five steps, and the simulator shows what drops out at each one:
+
+```
+Seats → Arriving passengers → Inbound passengers → Hotel check-ins → Guest nights
+         (87% of seats filled)  (52% connect onwards)  (estimated response)  (stay length by nationality)
+```
+
+- **Stage A, flights to check-ins:** a panel regression on 12-month log changes with month fixed effects, estimated across 33 countries, with a country-cluster bootstrap for the uncertainty range. A 10% rise in inbound passengers gives about 3.0% more check-ins (80% range 1.9% to 4.1%).
+- **Stage B, check-ins to guest nights:** a discrete-time proportional hazards (survival) model of how long each nationality stays, by season and calendar.
+- **Uncertainty:** every result carries an 80% range combining the response uncertainty and the baseline error.
+
+## Screenshots
+
+| Simulator | What moves guests |
+|---|---|
+| ![Simulator](screenshots/simulator.jpg) | ![What moves guests](screenshots/what-moves-guests.jpg) |
+
+| March 2026 replayed | Comparing two scenarios |
+|---|---|
+| ![March 2026 replayed](screenshots/march-2026-replay.jpg) | ![Compare scenarios](screenshots/compare-scenarios.jpg) |
+
+**Planning backwards:** how many flights a week are needed to reach a target number of guest nights.
+
+![Reverse planner](screenshots/reverse-planner.jpg)
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Modelling | Python, panel regression, Poisson GLM, survival analysis, bootstrap |
+| Validation | Back-testing on held-out periods, LightGBM benchmark, Sobol sensitivity analysis |
+| App | FastAPI, D3.js, HTML/CSS/JavaScript |
+| Engineering | Docker, pytest, Playwright, Make |
+
+## Data
+
+The challenge data was provided by DCT Abu Dhabi and is licensed for use within the ATP 2026 challenge only, so **no data is included in this repository**. The code, tests, reports and documentation are complete, but the simulator can't be run without the original competition files.
+
+## Team
+
+- Mohamed Ibrahim Jaffer, Sorbonne University Abu Dhabi
+- Ahmed AlShehhi, Zayed University
+- Syed Uzair, Murdoch University Dubai
+- Ilyas Zouaoui, Abu Dhabi University
+
+## Documentation
+
+- [Simulator guide](docs/guide.html): every screen, control and number explained (download to view in a browser)
+- [Limitations](reports/limitations.md)
+- [Validation report](reports/phase5_report.md)
+
+---
+
+*Full technical documentation follows.*
+
 # Seats2Stays — Flight → Hotel Demand Simulator (ATP 2026, DCT Abu Dhabi track)
 
 Scenario simulator linking flight supply at AUH to hotel guest nights in Abu Dhabi, by nationality and season.
