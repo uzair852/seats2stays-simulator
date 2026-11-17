@@ -1,0 +1,22 @@
+[A] base_no_holiday: 203s  grad_rel intl 1.2e-04 dom 1.2e-03  daily×nat 11.54%
+[A] base: 209s  grad_rel intl 4.4e-05 dom 2.2e-04  daily×nat 11.54%
+[A] base+grand_prix: 203s  grad_rel intl 2.7e-04 dom 2.2e-04  daily×nat 11.49%
+[B] base_no_holiday: 211s  grad_rel intl 3.7e-05 dom 1.9e-04  daily×nat 11.29%
+[B] base: 217s  grad_rel intl 5.2e-05 dom 3.6e-04  daily×nat 11.29%
+[B] base+grand_prix: 228s  grad_rel intl 6.9e-05 dom 3.6e-04  daily×nat 11.36%
+                           intl_daily_x_nationality  intl_daily_total  intl_monthly_x_nationality  intl_monthly_total  domestic_daily  domestic_monthly  all_daily_total  intl_worst_month_bias
+fold model                                                                                                                                                                                     
+A    seasonal_naive                           29.79             18.45                       22.81               17.71           19.93             19.07             7.40                  25.38
+     stay_ratio                               21.27              9.81                        9.02                2.68           13.95              3.83            10.05                   6.15
+     fixed_curve                              13.79              6.30                       11.19                4.53           15.64             15.49             7.20                   9.46
+     base_no_holiday                          11.54              4.06                        8.57                1.95            5.15              3.59             4.01                   4.09
+     base                                     11.54              4.06                        8.57                1.97            5.13              3.55             4.01                   4.11
+     base+grand_prix                          11.49              4.10                        8.51                1.74            5.13              3.55             4.02                   4.33
+     base+arrival_weekday                     11.54              4.06                        8.57                1.97            5.30              4.00             4.00                   4.11
+B    seasonal_naive                           27.69             14.02                       19.54               12.15           17.14             10.62            10.36                  22.03
+     stay_ratio                               19.16              7.47                        8.72                2.05           13.95              3.12             9.04                   6.15
+     fixed_curve                              12.19              4.55                        8.95                3.06           13.12             12.28             5.80                   5.76
+     base_no_holiday                          11.29              3.44                        8.24                2.13            4.83              3.58             3.17                   4.76
+     base                                     11.29              3.47                        8.26                2.18            5.33              4.01             3.29                   4.83
+     base+grand_prix                          11.36              3.54                        8.34                2.25            5.33              4.01             3.34                   5.02
+     base+arrival_weekday                     11.29              3.47                        8.26                2.18            4.43              2.95             3.22                   4.83

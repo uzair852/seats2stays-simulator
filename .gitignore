@@ -1,0 +1,23 @@
+# Challenge data (licensed for ATP 2026 use only) - never commit
+data/
+build/
+review/inputs/
+review/work/
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.pkl
+*.npz
+*.db
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Environment and secrets
+.env

@@ -1,0 +1,14 @@
+defaults: 396 country×month rows, window 2025-03-01…2026-02-28, identities hold: True, missing values: 0
+  overall: LF 0.863, transfer 0.510, transit 0.000, local 0.490, seats/flight 219
+  trusted range -29% … +109% (observed -82% … +518%); rows kept 563 of 627
+  decomposition: ε₁ = 1 + LF -0.114 [-0.199 -0.029] + local share +0.081 [-0.131  0.293] (gap 0.0e+00)
+  leave-one-country-out: 0.892 (without FRANCE) … 1.010 (without JAPAN)
+  increases 0.914 [0.705 1.124] | cuts 1.219 [0.482 1.956]
+  ε₁ primary (train window, trusted range)    0.967 [0.749, 1.215]  cluster [0.729, 1.205]  n=563 (33 countries, 2024-01…2025-07)
+  ε₁ sensitivity: all rows (no trim)          1.139 [0.829, 1.339]  cluster [0.876, 1.403]  n=627 (33 countries, 2024-01…2025-07)
+  ε₁ robust: all flight months to Feb 2026    0.921 [0.706, 1.175]  cluster [0.680, 1.161]  n=755 (33 countries, 2024-01…2026-02)
+  ε₁ robust: include 2023-vs-2022             1.109 [0.863, 1.352]  cluster [0.855, 1.363]  n=871 (33 countries, 2023-01…2025-07)
+  ε₁ robust: + seats 1–2 months ahead         1.036 [0.787, 1.316]  cluster [0.765, 1.307]  n=505 (33 countries, 2024-01…2025-05)  d_seats_lead1 -0.054 [-0.205  0.096]  d_seats_lead2 +0.002 [-0.099  0.102]
+  ε₁ robust: weighted by route size           1.203 [0.799, 1.512]  cluster [0.845, 1.562]  n=563 (33 countries, 2024-01…2025-07)
+  ε₁ by type: tourist-heavy routes            0.820 [0.467, 1.288]  cluster [0.416, 1.225]  n=270 (16 countries, 2024-01…2025-07)
+  ε₁ by type: resident-heavy routes           1.076 [0.831, 1.376]  cluster [0.795, 1.358]  n=293 (17 countries, 2024-01…2025-07)

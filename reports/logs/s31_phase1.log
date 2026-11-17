@@ -1,0 +1,37 @@
+python3 -m atp.phase1 validate && python3 -m atp.phase1 drift && python3 -m atp.phase1 final && python3 -m atp.phase1 export
+[A] base_no_holiday: 262s  grad_rel intl 1.2e-04 dom 1.2e-03  daily×nat 11.54%
+[A] base: 279s  grad_rel intl 2.0e-05 dom 5.2e-04  daily×nat 11.54%
+[A] base+grand_prix: 265s  grad_rel intl 4.1e-05 dom 5.2e-04  daily×nat 11.49%
+[B] base_no_holiday: 266s  grad_rel intl 3.7e-05 dom 1.9e-04  daily×nat 11.29%
+[B] base: 285s  grad_rel intl 6.6e-05 dom 7.7e-04  daily×nat 11.30%
+[B] base+grand_prix: 280s  grad_rel intl 1.7e-04 dom 7.7e-04  daily×nat 11.36%
+                           intl_daily_x_nationality  intl_daily_total  intl_monthly_x_nationality  intl_monthly_total  domestic_daily  domestic_monthly  all_daily_total  intl_worst_month_bias
+fold model                                                                                                                                                                                     
+A    seasonal_naive                           29.79             18.45                       22.81               17.71           19.93             19.07             7.40                  25.38
+     stay_ratio                               21.27              9.81                        9.02                2.68           13.95              3.83            10.05                   6.15
+     fixed_curve                              13.79              6.30                       11.19                4.53           15.64             15.49             7.20                   9.46
+     base_no_holiday                          11.54              4.06                        8.57                1.95            5.15              3.59             4.01                   4.09
+     base                                     11.54              4.05                        8.57                1.97            5.16              3.62             4.03                   4.10
+     base+grand_prix                          11.49              4.10                        8.51                1.73            5.16              3.62             4.03                   4.32
+     base+arrival_weekday                     11.54              4.05                        8.57                1.97            5.26              3.94             3.98                   4.10
+B    seasonal_naive                           27.69             14.02                       19.54               12.15           17.14             10.62            10.36                  22.03
+     stay_ratio                               19.16              7.47                        8.72                2.05           13.95              3.12             9.04                   6.15
+     fixed_curve                              12.19              4.55                        8.95                3.06           13.12             12.28             5.80                   5.76
+     base_no_holiday                          11.29              3.44                        8.24                2.13            4.83              3.58             3.17                   4.76
+     base                                     11.30              3.47                        8.26                2.18            5.29              3.95             3.28                   4.82
+     base+grand_prix                          11.36              3.55                        8.34                2.26            5.29              3.95             3.33                   5.05
+     base+arrival_weekday                     11.30              3.47                        8.26                2.18            4.38              2.90             3.20                   4.82
+[A] base+market_drift: 263s grad_rel intl 9.7e-05 dom 2.4e-04 daily×nat 10.75% dom 4.25%
+[B] base+market_drift: 368s grad_rel intl 2.1e-04 dom 1.1e-03 daily×nat 11.43% dom 4.64%
+final fit 403s grad_rel intl 1.2e-04 dom 2.3e-04
+International · long-break term: fold A -0.00 pts, fold B +0.01 pts → KEEP
+International · Grand Prix term (tested on top of long-break): fold A -0.04 pts, fold B +0.06 pts → DROP
+Domestic · long-break term: fold A +0.02 pts, fold B +0.46 pts → DROP
+Domestic · arrival-weekday term (tested on top of long-break): fold A +0.09 pts, fold B -0.90 pts → DROP
+International · per-market drift (needs ≥0.1 pt gain): fold A -0.78, fold B +0.14 → DROP
+Domestic · drift (needs ≥0.1 pt gain): fold A -0.90, fold B -0.19 → KEEP
+{'bands_A_on_B': 0.8174358974358974, 'bands_B_on_A': 0.8066666666666666, 'quantile': 0.06999999999999998}
+international: 9202 organiser rows ← 9540 predicted cells (338 not in the organisers' file: nationality-days with <10 check-ins)
+domestic:      212 organiser rows ← 212 predicted cells
+total scored rows: 9414 (prediction grid 9752)
+PHASE1 EXIT 0

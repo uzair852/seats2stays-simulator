@@ -1,0 +1,8 @@
+final fit 267s grad_rel intl 8.0e-05 dom 2.3e-04
+International · long-break term: fold A -0.00 pts, fold B +0.01 pts → KEEP
+International · Grand Prix term (tested on top of long-break): fold A -0.04 pts, fold B +0.06 pts → DROP
+Domestic · long-break term: fold A -0.02 pts, fold B +0.50 pts → DROP
+Domestic · arrival-weekday term (tested on top of long-break): fold A +0.17 pts, fold B -0.89 pts → DROP
+International · per-market drift (needs ≥0.1 pt gain): fold A -0.78, fold B +0.15 → DROP
+Domestic · drift (needs ≥0.1 pt gain): fold A -0.90, fold B -0.19 → KEEP
+{'bands_A_on_B': 0.8176410256410256, 'bands_B_on_A': 0.8062564102564103, 'quantile': 0.06999999999999998}

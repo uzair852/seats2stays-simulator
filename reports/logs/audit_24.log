@@ -1,0 +1,32 @@
+rule: judged fold improves ≥ 0.1 pts, other fold worsens ≤ 0.05 pts (international WMAPE, %)
+STAGE 1 — level terms, judged on monthly × nationality (base A 21.26, B 20.95)
+  C4a  monthly×nat A 18.06 B 20.22 | daily×nat A 34.34 B 33.30 | passes True
+  C4b  monthly×nat A 18.17 B 19.47 | daily×nat A 34.78 B 32.37 | passes True
+  C5p  monthly×nat A 21.37 B 21.46 | daily×nat A 37.89 B 35.12 | passes False
+  C5s  monthly×nat A 23.70 B 25.37 | daily×nat A 39.66 B 37.84 | passes False
+  → level chosen (passing variant with the smaller worst-fold error): C4b
+STAGE 2 — shape terms, judged on daily × nationality (start A 34.78, B 32.37)
+  add C6 (judged on A) → A 34.22 B 32.12 (gain A +0.57, gain B +0.26) kept=True
+  add C2 (judged on A) → A 33.67 B 32.10 (gain A +0.55, gain B +0.01) kept=True
+  add C7 (judged on A) → A 33.63 B 32.40 (gain A +0.04, gain B -0.30) kept=False
+  add C1 (judged on B) → A 33.55 B 31.79 (gain A +0.12, gain B +0.31) kept=True
+  add C3 (judged on A) → A 33.13 B 31.76 (gain A +0.41, gain B +0.04) kept=True
+  split Eid / National Day (judged on B) → A 33.02 B 31.76 kept=False
+  swap to ALL UAE holidays → A 33.07 B 31.80 kept=False
+CHOSEN: base + ['C1', 'C2', 'C3', 'C4b', 'C6']
+       model / fold    intl_daily_nat  intl_daily_total  intl_monthly_nat intl_monthly_total  flight_daily_nat noflight_daily_nat         dom_daily       dom_monthly
+           chosen A             33.13             13.05             17.72              4.24             32.66             39.60             14.76             11.31
+  same day last y A             37.51             22.49             24.14             19.33             37.05             43.68             20.86             16.68
+  last year × sea A             36.57             18.28             21.17             13.46             36.05             43.68             20.86             16.68
+  last year × rec A             42.87             20.87             24.73             14.74             42.13             52.94             16.63             10.61
+           chosen B             31.76             13.01             19.26              9.43             31.69             32.75             12.52              6.73
+  same day last y B             36.42             16.52             22.18             11.54             35.92             43.67             20.40              7.60
+  last year × sea B             34.54             15.45             18.32              9.77             33.91             43.67             20.40              7.60
+  last year × rec B             41.34             20.45             25.47             17.08             41.23             42.94             20.07              9.41
+  Poisson noise floor (daily×nat): A 5.32  B 5.23 | oracle (same model fitted with hindsight): A 28.10 | B 26.36
+  bias (forecast/actual − 1): A: intl -1.0%, domestic +10.4% | B: intl +1.9%, domestic -4.7%
+  median effect: actual/forecast median A 0.925 (mean 1.050) | B 0.943 (mean 1.050)
+  by months ahead A: 1:29.6  2:32.6  3:32.6  4:34.4  5:37.3  6:34.5  7:29.5
+  by months ahead B: 1:33.5  2:30.5  3:33.4  4:34.9  5:35.8  6:30.0  7:23.3
+  ε sensitivity daily (A/B) | monthly (A/B): 0.00: 34.23/30.95 | 17.63/17.23 ; 0.25: 32.49/30.99 | 16.12/17.66 ; 0.31: 32.41/31.12 | 16.18/17.95 ; 0.44: 32.61/31.49 | 16.71/18.77  → switch default: no
+FINAL: 9752 forecast rows for ['2025-08-01', '2026-02-28'], ε 0.312, sha256 efb42d16940c1005…; non-converged fits: none

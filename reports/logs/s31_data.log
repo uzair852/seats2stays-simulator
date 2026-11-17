@@ -1,0 +1,2 @@
+python3 -m atp.build
+Phase 0 build: 11 tables, 26 rules, 59 checks (0 failed, 0 warnings) in 15s

@@ -1,0 +1,150 @@
+python3 -m atp.phase2 airline && python3 -m atp.phase2 checkins && python3 -m atp.phase2 lever && python3 -m atp.phase2 forecast && python3 -m atp.phase2 newroute && python3 -m atp.phase2 endtoend && python3 -m atp.phase2 guests && python3 -m atp.phase2 report
+defaults: 396 country×month rows, window 2025-03-01…2026-02-28, identities hold: True, missing values: 0
+  overall: LF 0.863, transfer 0.510, transit 0.000, local 0.490, seats/flight 219
+  trusted range -29% … +109% (observed -82% … +518%); rows kept 563 of 627
+  decomposition: ε₁ = 1 + LF -0.114 [-0.199 -0.029] + local share +0.081 [-0.131  0.293] (gap 0.0e+00)
+  leave-one-country-out: 0.892 (without FRANCE) … 1.010 (without JAPAN)
+  increases 0.914 [0.705 1.124] | cuts 1.219 [0.482 1.956]
+  ε₁ primary (train window, trusted range)    0.967 [0.749, 1.215]  cluster [0.729, 1.205]  n=563 (33 countries, 2024-01…2025-07)
+  ε₁ sensitivity: all rows (no trim)          1.139 [0.829, 1.339]  cluster [0.876, 1.403]  n=627 (33 countries, 2024-01…2025-07)
+  ε₁ robust: all flight months to Feb 2026    0.921 [0.706, 1.175]  cluster [0.680, 1.161]  n=755 (33 countries, 2024-01…2026-02)
+  ε₁ robust: include 2023-vs-2022             1.109 [0.863, 1.352]  cluster [0.855, 1.363]  n=871 (33 countries, 2023-01…2025-07)
+  ε₁ robust: + seats 1–2 months ahead         1.036 [0.787, 1.316]  cluster [0.765, 1.307]  n=505 (33 countries, 2024-01…2025-05)  d_seats_lead1 -0.054 [-0.205  0.096]  d_seats_lead2 +0.002 [-0.099  0.102]
+  ε₁ robust: weighted by route size           1.203 [0.799, 1.512]  cluster [0.845, 1.562]  n=563 (33 countries, 2024-01…2025-07)
+  ε₁ by type: tourist-heavy routes            0.820 [0.467, 1.288]  cluster [0.416, 1.225]  n=270 (16 countries, 2024-01…2025-07)
+  ε₁ by type: resident-heavy routes           1.076 [0.831, 1.376]  cluster [0.795, 1.358]  n=293 (17 countries, 2024-01…2025-07)
+window  trusted range     ε_total plain          ε_total lead-ctrl      default  ε₁                     ε₂ = default/ε₁
+  A      -18%…+132%  0.558 [0.228, 0.879]  0.602 [0.120, 1.131]  plain  1.136 [0.874, 1.427]  0.491 [0.180, 0.935]   n=207
+  B      -25%…+115%  0.522 [0.266, 0.774]  0.507 [0.208, 0.825]  lead   1.092 [0.882, 1.323]  0.464 [0.182, 0.843]   n=356
+  final  -29%…+109%  0.443 [0.261, 0.633]  0.312 [0.057, 0.565]  lead   0.990 [0.757, 1.252]  0.315 [0.058, 0.623]   n=563
+  final lead coefficients: d_seats_lead1 +0.030 [-0.197  0.258], d_seats_lead2 +0.146 [0.021 0.271]
+  sensitivity: all rows (no trim), plain                  0.607 [0.351, 0.862]
+  sensitivity: all rows (no trim), lead-controlled        0.540 [0.369, 0.711]  d_seats_lead1 -0.053  d_seats_lead2 +0.221
+  sensitivity: all rows, lead-controlled, without Israel  0.454 [0.233, 0.675]  d_seats_lead1 -0.151  d_seats_lead2 +0.167
+  plain + seats 1–2 months earlier (lags)                 0.527 [0.287, 0.766]  d_seats_lag1 -0.186  d_seats_lag2 +0.136
+  lead-controlled + lags                                  0.436 [0.179, 0.693]  d_seats_lead1 -0.024  d_seats_lead2 +0.186  d_seats_lag1 -0.235  d_seats_lag2 +0.174
+  default spec, weighted by check-in volume               0.249 [-0.083, 0.582]  d_seats_lead1 -0.024  d_seats_lead2 +0.068
+  default spec, include 2023-vs-2022                      0.341 [0.168, 0.514]  d_seats_lead1 +0.027  d_seats_lead2 +0.140
+  increases 0.300 [-0.035  0.635] | cuts 0.375 [-0.219  0.969]
+  leave-one-country-out: 0.272 (without ARMENIA) … 0.368 (without OMAN)
+  tourist-heavy 0.144 [-0.260, 0.620] | resident-heavy 0.405 [0.086, 0.717] | difference -0.261 [-0.759, +0.311] → split forward: False
+  per local passenger: average 0.400 check-ins, marginal 0.126 | per seat: average 0.173, marginal 0.054
+FESTIVALS (per extra day in the month, vs same month last year)
+  A/plain      ε 0.558 → 0.549 with festivals (shift -0.06 SE) | festival day +0.0205 [0.0072 0.0337] | Ramadan day -0.0174 [-0.0319 -0.0028]
+  B/plain      ε 0.522 → 0.516 with festivals (shift -0.05 SE) | festival day +0.0191 [0.0084 0.0298] | Ramadan day -0.0183 [-0.0336 -0.0031]
+  final/plain  ε 0.443 → 0.429 with festivals (shift -0.16 SE) | festival day +0.0329 [0.0205 0.0453] | Ramadan day -0.0166 [-0.0252 -0.0081]
+  final/lead   ε 0.312 → 0.281 with festivals (shift -0.24 SE) | festival day +0.0327 [0.0201 0.0453] | Ramadan day -0.0177 [-0.0266 -0.0089]
+  seats vs festivals (final): festival day +0.0048 [-0.0005  0.0101], Ramadan day -0.0046 [-0.0091 -0.0001]
+  by group: d_ramadan_days -0.0149 [-0.0243 -0.0054], muslim_majority +0.0262 [0.0096 0.0428], easter +0.0538 [0.0216 0.0861], lunar_new_year +0.0205 [0.0156 0.0254], diwali +0.0001 [-0.0194  0.0197]
+  joint Wald p 1.0e-06 → festivals adopted into ε: False; passed to Step 2.4: True
+PRIMARY  fold B → 2025: n=206 (33 countries, 2025-01…2025-07), ε used 0.507
+  calibration slope 0.458 [0.010, 0.924] (cluster [0.04, 0.88]); without festival controls 0.454
+  skill vs 'all countries grow alike': final default 0.31 +0.029 [-0.060, +0.119] | final upper 0.44 +0.004 [-0.123, +0.131] | fold B estimate (honest) -0.016 [-0.163, +0.128] | naive one-for-one (1.0) -0.348 [-0.715, -0.029]
+  volume-weighted skill: final default 0.31 +0.104 | final upper 0.44 +0.093 | fold B estimate (honest) +0.076 | naive one-for-one (1.0) -0.321
+  honest − naive skill [+0.143, +0.584]; best ε on test 0.25
+SECOND   fold A → Aug24–Jul25: n=344 (33 countries, 2024-08…2025-07), ε used 0.558
+  calibration slope 0.657 [0.311, 1.054] (cluster [0.30, 1.01]); without festival controls 0.655
+  skill vs 'all countries grow alike': final default 0.31 +0.073 [+0.005, +0.127] | final upper 0.44 +0.071 [-0.030, +0.148] | fold A estimate (honest) +0.053 [-0.079, +0.154] | naive one-for-one (1.0) -0.152 [-0.473, +0.074]
+  volume-weighted skill: final default 0.31 +0.065 | final upper 0.44 +0.041 | fold A estimate (honest) -0.005 | naive one-for-one (1.0) -0.402
+  honest − naive skill [+0.066, +0.410]; best ε on test 0.35
+ALL ROWS fold B → 2025: n=231 (33 countries, 2025-01…2025-07), ε used 0.507
+  calibration slope 0.807 [0.209, 1.161] (cluster [0.31, 1.31]); without festival controls 0.806
+  skill vs 'all countries grow alike': final default 0.31 +0.230 [-0.040, +0.420] | final upper 0.44 +0.241 [-0.130, +0.503] | fold B estimate (honest) +0.229 [-0.193, +0.523] | naive one-for-one (1.0) -0.271 [-1.163, +0.253]
+  volume-weighted skill: final default 0.31 +0.222 | final upper 0.44 +0.204 | fold B estimate (honest) +0.171 | naive one-for-one (1.0) -0.614
+  honest − naive skill [+0.218, +1.003]; best ε on test 0.40
+LEVER TEST PASSED: False
+DRIFT (non-overlapping half-years, festival controls)
+  2024-01…2024-06: ε_total 0.485 [0.15 0.82] | ε₁ 0.994 [0.75 1.24] | local-share response +0.124 | n=170
+  2024-07…2024-12: ε_total 0.532 [0.21 0.86] | ε₁ 1.082 [0.78 1.39] | local-share response +0.183 | n=185
+  2025-01…2025-07: ε_total 0.260 [0.05 0.47] | ε₁ 0.814 [0.51 1.12] | local-share response -0.078 | n=208
+DECISION: default ε_total 0.312, simulator band [0.25 0.44]
+REAL-WORLD SHOCKS (changes relative to other countries in the same month)
+  ISRAEL   2024-01…2024-03  seats  -86% | in range False | model -45%…-58% (festivals +1%) | actual  -89% | implied response +1.13  Gaza war: most foreign carriers suspended Tel Aviv after 7 Oct 2023
+  ISRAEL   2024-12…2025-03  seats +373% | in range False | model +64%…+101% (festivals +1%) | actual +247% | implied response +0.79  Capacity rebuilt after the 2023–24 cuts
+  LEBANON  2024-10…2024-11  seats  -75% | in range False | model -35%…-45% (festivals +0%) | actual  -28% | implied response +0.24  Israel–Hezbollah war (ground operation 1 Oct, ceasefire 27 Nov 2024)
+  JORDAN   2025-06…2025-06  seats  -33% | in range False | model -12%…-16% (festivals +0%) | actual  -18% | implied response +0.48  Iran–Israel 12-day war, regional airspace closures 13–24 Jun 2025
+  EGYPT    2024-03…2024-07  seats  +19% | in range True  | model  +5%… +8% (festivals -0%) | actual  -23% | implied response -1.50  Egyptian pound floated 6 Mar 2024 (≈ −40%), seats kept growing
+  CHINA    2025-01…2025-01  seats  -51% | in range False | model  -6%…-15% (festivals +17%) | actual  +32% | implied response -0.17  Lunar New Year moved INTO January (29 Jan 2025 vs 10 Feb 2024)
+  CHINA    2025-02…2025-02  seats  -61% | in range False | model -36%…-43% (festivals -14%) | actual  -34% | implied response +0.28  …and OUT of February
+rule: judged fold improves ≥ 0.1 pts, other fold worsens ≤ 0.05 pts (international WMAPE, %)
+STAGE 1 — level terms, judged on monthly × nationality (base A 21.25, B 20.96)
+  C4a  monthly×nat A 18.02 B 20.20 | daily×nat A 34.29 B 33.29 | passes True
+  C4b  monthly×nat A 18.10 B 19.49 | daily×nat A 34.74 B 32.38 | passes True
+  C5p  monthly×nat A 21.28 B 21.48 | daily×nat A 37.84 B 35.13 | passes False
+  C5s  monthly×nat A 23.65 B 25.38 | daily×nat A 39.62 B 37.85 | passes False
+  → level chosen (passing variant with the smaller worst-fold error): C4b
+STAGE 2 — shape terms, judged on daily × nationality (start A 34.74, B 32.38)
+  add C6 (judged on A) → A 34.17 B 32.12 (gain A +0.57, gain B +0.26) kept=True
+  add C2 (judged on A) → A 33.62 B 32.11 (gain A +0.55, gain B +0.01) kept=True
+  add C1 (judged on B) → A 33.52 B 31.80 (gain A +0.10, gain B +0.31) kept=True
+  add C3 (judged on A) → A 33.11 B 31.76 (gain A +0.41, gain B +0.04) kept=True
+  split Eid / National Day (judged on B) → A 33.01 B 31.72 kept=False
+    expat bias on National Day (A, 4 days): one break +52.4% → split +3.8% | on Eid (B, 8 days): +5.1% → +19.5%
+  swap to ALL UAE holidays → A 33.05 B 31.80 kept=False
+  add C7 UAE school breaks, domestic only (judged on domestic daily, A) → A 14.55→14.45 B 12.53→12.06 kept=True
+CHOSEN: base + ['C1', 'C2', 'C3', 'C4b', 'C6', 'C7']
+       model / fold    intl_daily_nat  intl_daily_total  intl_monthly_nat intl_monthly_total  flight_daily_nat noflight_daily_nat         dom_daily       dom_monthly
+           chosen A             33.11             13.05             17.72              4.26             32.63             39.61             14.45             10.42
+  same day last y A             37.51             22.49             24.14             19.33             37.05             43.68             20.86             16.68
+  last year × sea A             36.57             18.28             21.17             13.46             36.05             43.68             20.86             16.68
+  last year × rec A             42.87             20.87             24.73             14.74             42.13             52.94             16.63             10.61
+           chosen B             31.76             13.01             19.28              9.43             31.69             32.77             12.06              6.42
+  same day last y B             36.42             16.52             22.18             11.54             35.92             43.67             20.40              7.60
+  last year × sea B             34.54             15.45             18.32              9.77             33.91             43.67             20.40              7.60
+  last year × rec B             41.34             20.45             25.47             17.08             41.23             42.94             20.07              9.41
+  Poisson noise floor (daily×nat): A 5.32  B 5.23 | oracle (same model fitted with hindsight): A 28.09 | B 26.36
+  bias (forecast/actual − 1): A: intl -1.0%, domestic +8.6% | B: intl +1.9%, domestic -3.7%
+  median effect: actual/forecast median A 0.925 (mean 1.050) | B 0.944 (mean 1.050)
+  by months ahead A: 1:29.6  2:32.6  3:32.6  4:34.4  5:37.2  6:34.5  7:29.5
+  by months ahead B: 1:33.5  2:30.5  3:33.4  4:34.9  5:35.7  6:30.0  7:23.3
+  ε sensitivity daily (A/B) | monthly (A/B): 0.00: 34.22/30.94 | 17.64/17.24 ; 0.25: 32.46/30.99 | 16.12/17.67 ; 0.31: 32.39/31.12 | 16.18/17.96 ; 0.44: 32.58/31.50 | 16.70/18.79  → switch default: no
+FINAL: 9752 forecast rows for ['2025-08-01', '2026-02-28'], ε 0.312, sha256 9deecc3f22ee05e5…; non-converged fits: none
+check-ins per seat, 2024-08-01…2025-07-31: median 0.153 | pooled 0.173 | range 0.073 (TURKEY) … 1.823 (CHINA)
+  leave-one-out, overall median : typical error ×1.73, 80th pct ×2.15
+  leave-one-out, broad region   : typical error ×1.88, 80th pct ×2.29
+  leave-one-out, GCC vs rest    : typical error ×1.91, 80th pct ×2.27
+  → method: overall median (grouping needs ≥10% lower typical error)
+  new-city test (trusted range (primary)): continuing-seat response 0.400 [0.185 0.614]; new-city minus continuing +0.259 [-0.126  0.645]; closed minus continuing +0.454 [0.084 0.823]; n=563
+  new-city test (all rows): continuing-seat response 0.615 [0.339 0.892]; new-city minus continuing -0.034 [-0.398  0.329]; closed minus continuing -0.189 [-0.584  0.206]; n=627
+  exposure: {'country_months_with_new_city_seats_over_2pct': 114, 'country_months_with_closures_over_2pct': 56, 'rows': 563, 'max_seat_identity_gap': 1.7763568394002505e-15}
+  → new routes get their own response: False
+NEW-ROUTE RULE: 0.312 × 0.153 = 0.0478 check-ins per added seat, band 0.0222 … 0.1025 (cap: local passengers per seat 0.337)
+  example — AUSTRALIA: now 3,104 check-ins/month; 7 weekly flights × 300 seats (≈ 9,130 seats a month) → +436 (range 203 … 936)
+  12 no-flight markets, current check-ins per month: Australia 3,104, Romania 2,598, Pakistan 1,801, South Africa 1,536, Brazil 1,156, Morocco 1,027, Czechia 905, Sweden 655, Mexico 533, Denmark 418, Norway 355, Finland 263
+END-TO-END GUESTS (WMAPE %): seats → Stage A → Stage B
+                 fold / model    intl_daily_x_nationality            intl_daily_total  intl_monthly_x_nationality          intl_monthly_total              domestic_daily            domestic_monthly
+                 A end_to_end                       28.63                        8.61                       19.71                        4.21                       10.40                        8.92
+     A phase1_actual_checkins                       11.54                        4.05                        8.57                        1.97                        4.25                        2.06
+  A same_day_last_year_guests                       29.79                       18.45                       22.81                       17.71                       19.93                       19.07
+  A end-to-end bias: intl +2.9%, domestic +8.1% | by months ahead: 1:20.7  2:23.6  3:31.4  4:28.3  5:35.2  6:31.5  7:26.9
+                 B end_to_end                       27.09                        9.81                       19.10                        7.28                       10.36                        7.10
+     B phase1_actual_checkins                       11.30                        3.47                        8.26                        2.18                        4.64                        2.70
+  B same_day_last_year_guests                       27.69                       14.02                       19.54                       12.15                       17.14                       10.62
+  B end-to-end bias: intl +4.3%, domestic -4.3% | by months ahead: 1:27.1  2:28.0  3:29.9  4:30.0  5:29.0  6:24.8  7:19.7
+  criterion (a) end-to-end beats same-day-last-year guests: True | daily×nat gap (market bootstrap): A +1.15 pts [-7.42  7.47] | B +0.59 pts [-3.05  4.13]
+TEST WINDOW (one-time; frozen forecast sha256 verified 2d217ee1a81a7ebc…) — Stage A check-ins
+               model     intl_daily_nat   intl_daily_total   intl_monthly_nat intl_monthly_total   flight_daily_nat noflight_daily_nat          dom_daily        dom_monthly
+               model              30.54              11.23              14.30               4.45              29.77              41.46              14.86               7.44
+  same day last year              34.94              12.03              22.36               7.69              34.24              44.82              11.64               6.18
+  last year × seat c              33.18              11.15              18.80               6.19              32.35              44.82              11.64               6.18
+  last year × recent              35.37              11.04              20.84               4.70              34.51              47.41              11.24               5.51
+  bias: intl -1.0%, domestic +6.2% | by month 2025-08 -7.1%, 2025-09 +3.4%, 2025-10 +4.7%, 2025-11 +3.8%, 2025-12 +0.9%, 2026-01 -1.0%, 2026-02 -10.8%
+  criterion (c) beats all benchmarks (daily×nat, monthly total): True
+LEVER CHECK on test window (pre-registered in 2.3): n=192 (31 countries, 2025-08…2026-02), ε 0.312
+  calibration slope 1.005 [0.466, 1.629] | skill: default 0.31 +0.138 [+0.012, +0.247] | upper 0.44 +0.132 [-0.056, +0.284] | 2025 held-out optimum 0.25 +0.127 [+0.028, +0.219] | naive one-for-one (1.0) -0.310 [-0.951, +0.095]
+  best ε on test 0.35 → PASSED: True
+guest nights per seat (2024-08-01…2025-07-31): pooled 0.606, median 0.523 | marginal per 1,000 added seats: median 163 (band 131–232) | stay length data/model median ratio 0.987 | cap binds for ['CHINA']
+             nationality  stay_nights  checkins_per_seat  guest_nights_per_seat  marginal_guest_nights_per_1000_added_seats  band_low  band_high  seats_per_flight  one_extra_daily_flight_guest_nights_per_month
+                   INDIA         3.22               0.09                   0.29                                       91.41     73.31     129.90            195.46                                         543.83
+                   CHINA         2.29               1.82                   4.18                                      719.26    719.26     719.26            279.84                                        6126.39
+          UNITED KINGDOM         4.71               0.28                   1.32                                      412.63    330.91     586.36            356.38                                        4475.95
+      RUSSIAN FEDERATION         4.72               0.56                   2.64                                      823.13    660.13    1169.71            231.23                                        5793.15
+            SAUDI ARABIA         2.51               0.15                   0.39                                      120.08     96.30     170.65            187.83                                         686.53
+UNITED STATES OF AMERICA         3.69               0.21                   0.76                                      237.03    190.09     336.83            330.45                                        2384.08
+                  KUWAIT         3.28               0.28                   0.91                                      284.45    228.12     404.22            164.68                                        1425.79
+                 GERMANY         4.65               0.21                   0.99                                      309.82    248.46     440.27            302.75                                        2854.91
+                  FRANCE         3.50               0.34                   1.18                                      366.85    294.21     521.32            367.22                                        4100.42
+                    OMAN         1.63               0.24                   0.39                                      120.17     96.37     170.76            171.46                                         627.14
+wrote reports/phase2_report.md (148 lines); summary 923 characters
+Strengths: two-stage, auditable simulator. Stage A turns seat changes into hotel check-ins with a lever estimated across 33 source countries (+10% seats ≈ +3% check-ins), confirmed on unseen Aug 2025–Feb 2026 months (calibration slope 1.0); naive one-for-one scaling is rejected. Stage B converts check-ins into guests in-house: 11.5% daily-by-nationality and 2.0% monthly WMAPE; from flights alone, monthly guest nights within 4–7%. Calendar covers Ramadan, Eids, source-market festivals, home holidays (Golden Week), school breaks, F1 and ADIPEC. Limitations: flights cover Abu Dhabi airport only, so guests via other gateways and 12 nationalities without flight data rely on calendar trends; visa or currency shocks (Pakistan, Egypt) break the seat link; daily nationality forecasts without check-ins stay noisy (~29%); stays cut short by airspace disruptions and post-holiday checkout waves are not modelled separately.
+PHASE2 EXIT 0

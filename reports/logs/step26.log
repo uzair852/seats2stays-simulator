@@ -1,0 +1,22 @@
+END-TO-END GUESTS (WMAPE %): seats → Stage A → Stage B
+                 fold / model    intl_daily_x_nationality            intl_daily_total  intl_monthly_x_nationality          intl_monthly_total              domestic_daily            domestic_monthly
+                 A end_to_end                       28.89                        8.59                       19.85                        4.23                       11.81                       10.28
+     A phase1_actual_checkins                       11.54                        4.06                        8.57                        1.97                        4.25                        2.06
+  A same_day_last_year_guests                       29.79                       18.45                       22.81                       17.71                       19.93                       19.07
+  A end-to-end bias: intl +2.9%, domestic +10.0% | by months ahead: 1:20.7  2:24.5  3:31.9  4:28.1  5:35.2  6:31.5  7:27.6
+                 B end_to_end                       27.54                        9.99                       19.07                        7.25                       10.70                        7.31
+     B phase1_actual_checkins                       11.29                        3.47                        8.26                        2.18                        4.64                        2.70
+  B same_day_last_year_guests                       27.69                       14.02                       19.54                       12.15                       17.14                       10.62
+  B end-to-end bias: intl +4.3%, domestic -5.1% | by months ahead: 1:27.1  2:28.6  3:29.9  4:30.0  5:31.3  6:25.0  7:19.7
+  criterion (a) end-to-end beats same-day-last-year guests: True
+TEST WINDOW (one-time; frozen forecast sha256 verified 2d217ee1a81a7ebc…) — Stage A check-ins
+               model     intl_daily_nat   intl_daily_total   intl_monthly_nat intl_monthly_total   flight_daily_nat noflight_daily_nat          dom_daily        dom_monthly
+               model              30.54              11.23              14.30               4.45              29.77              41.46              14.86               7.44
+  same day last year              34.94              12.03              22.36               7.69              34.24              44.82              11.64               6.18
+  last year × seat c              33.18              11.15              18.80               6.19              32.35              44.82              11.64               6.18
+  last year × recent              35.37              11.04              20.84               4.70              34.51              47.41              11.24               5.51
+  bias: intl -1.0%, domestic +6.2% | by month 2025-08 -7.1%, 2025-09 +3.4%, 2025-10 +4.7%, 2025-11 +3.8%, 2025-12 +0.9%, 2026-01 -1.0%, 2026-02 -10.8%
+  criterion (c) beats all benchmarks (daily×nat, monthly total): True
+LEVER CHECK on test window (pre-registered in 2.3): n=192 (31 countries, 2025-08…2026-02), ε 0.312
+  calibration slope 1.005 [0.466, 1.629] | skill: default 0.31 +0.138 [+0.012, +0.247] | upper 0.44 +0.132 [-0.056, +0.284] | 2025 held-out optimum 0.25 +0.127 [+0.028, +0.219] | naive one-for-one (1.0) -0.310 [-0.951, +0.095]
+  best ε on test 0.35 → PASSED: True
